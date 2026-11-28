@@ -14,9 +14,12 @@ button{padding:12px 20px;border:0;border-radius:10px;background:var(--acc);color
 <h1>Tra số giveaway GTA VI</h1><p>Hợp lệ: bình luận có số và tag bạn bè, không chỉnh sửa. <span id="count"></span></p>
 <form id="f"><input id="n" inputmode="numeric" maxlength="3" placeholder="000" autocomplete="off" required><button>Tra</button></form>
 <div id="verdict"></div><div id="out"></div>
+<h2 style="font-size:18px;margin:28px 0 0">Danh sách hợp lệ</h2><div id="list"></div>
 </main><script src="data.js"></script><script>
 const $=(i)=>document.getElementById(i),esc=(s)=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-$('count').textContent=ROWS.filter(r=>!r[3]).length+' người hợp lệ.';
+const valid=ROWS.filter(r=>!r[3]).sort((a,b)=>a[0].localeCompare(b[0]));
+$('count').textContent=valid.length+' người hợp lệ.';
+$('list').innerHTML=valid.map(r=>'<div class="p"><b>'+r[0]+' · '+esc(r[1])+'</b><q>'+esc(r[2])+'</q></div>').join('');
 $('f').onsubmit=(e)=>{e.preventDefault();const n=$('n').value.replace(/\D/g,'').padStart(3,'0');$('n').value=n;
  const all=ROWS.filter(r=>r[0]===n),ok=all.filter(r=>!r[3]),v=$('verdict');
  v.className=ok.length?'ok':'bad';
