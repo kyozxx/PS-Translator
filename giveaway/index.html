@@ -7,7 +7,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 'Be Vietnam Pr
 .top{position:relative;overflow:hidden;background:#3d3359}
 .top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;opacity:.45}
 .top:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2e2645f0 0%,#2e2645a0 55%,#2e264580 100%)}
-.top .wrap{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:18px;padding-bottom:18px}
+.top .wrap{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:12px;padding-bottom:12px}
 .wrap{max-width:1240px;margin:0 auto;padding-left:16px;padding-right:16px}
 .kick{font-weight:800;letter-spacing:.18em;font-size:12px;color:var(--teal);margin:0}
 h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(34px,5vw,56px);line-height:1;margin:4px 0 0;letter-spacing:.01em;color:#fff;text-shadow:2px 2px 0 #d9608f99}
@@ -15,9 +15,9 @@ h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;letter-spa
 main{padding-bottom:60px}.below{max-width:760px}
 .notice{max-width:480px;border:1px solid #e0a35c55;background:#2e2645cc;border-radius:14px;padding:12px 14px;font-size:14px}
 .notice b{color:var(--orange)}
-.live{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:stretch}
+.live{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:12px;align-items:stretch}
 .side{display:grid;gap:10px;align-content:start}
-.prize{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;transition:border-color .3s,box-shadow .3s}
+.prize{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 14px;transition:border-color .3s,box-shadow .3s}
 .prize.now{border-color:var(--orange);box-shadow:0 0 0 3px #e0a35c33}
 .prize .h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .prize .t{font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:.02em}
@@ -26,9 +26,9 @@ main{padding-bottom:60px}.below{max-width:760px}
 .prize.first .t{color:var(--orange)}.prize.second .t{color:var(--pink)}.prize.third .t{color:var(--teal)}
 .money{font-family:Anton,Impact,sans-serif;font-size:22px;color:var(--fg)}
 .old{color:var(--mute);text-decoration:line-through;font-size:12px}
-.slots{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.slots{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
 .third .slots{grid-template-columns:1fr 1fr;column-gap:12px}
-.slots li{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 8px;border-radius:8px;background:#0002}
+.slots li{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 8px;border-radius:8px;background:#0002}
 .slots li.e{color:#ffffff40}
 .slots li span{color:var(--teal);font-family:Anton,Impact,sans-serif;margin-right:6px}
 .slots li.fresh{animation:pop .5s ease-out;background:#e0a35c26}
@@ -49,10 +49,10 @@ button{padding:12px 22px;border:0;border-radius:12px;background:#b8507a;color:#f
 .tabs button{background:#ffffff12;font-size:15px;padding:8px 14px}.tabs button.on{background:#b8507a}
 #filter{font:400 16px 'Be Vietnam Pro',sans-serif;letter-spacing:0;text-align:left;width:100%;margin-bottom:8px;padding:10px 12px}
 .rules{color:var(--mute);font-size:14px;margin:10px 0 0;padding-left:18px}
-.stage{text-align:center;padding:28px 18px;display:flex;flex-direction:column;justify-content:center}
+.stage{text-align:center;padding:16px 18px;display:flex;flex-direction:column;justify-content:center}
 #prizeNow{font-family:Anton,Impact,sans-serif;font-size:34px;letter-spacing:.03em;color:var(--orange)}
-.reels{display:flex;justify-content:center;gap:14px;margin:18px 0}
-.reels span{width:120px;height:160px;display:grid;place-items:center;background:#0008;border:1px solid var(--line);border-radius:14px;font:400 110px/1 Anton,Impact,sans-serif;color:var(--fg);transition:color .2s,border-color .2s}
+.reels{display:flex;justify-content:center;gap:14px;margin:12px 0}
+.reels span{width:110px;height:140px;display:grid;place-items:center;background:#0008;border:1px solid var(--line);border-radius:14px;font:400 96px/1 Anton,Impact,sans-serif;color:var(--fg);transition:color .2s,border-color .2s}
 .reels span.stop{color:var(--orange);border-color:#e0a35c80}
 #status{min-height:28px;color:var(--mute);font-weight:600;font-size:18px}
 #winner{min-height:0;margin:10px 0}
@@ -61,7 +61,7 @@ button{padding:12px 22px;border:0;border-radius:12px;background:#b8507a;color:#f
 #sub{font-size:30px;font-weight:800;color:var(--pink);min-height:0}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
 #spin{font-size:26px;padding:16px 64px;margin:10px auto 0}#spin:disabled{opacity:.45;cursor:default}
-#log{max-height:96px;overflow:auto;font-size:13px;color:var(--mute);margin-top:12px;text-align:left}
+#log{max-height:60px;overflow:auto;font-size:13px;color:var(--mute);margin-top:12px;text-align:left}
 .reset{background:#ffffff12;font-size:12px;padding:5px 10px;margin:12px auto 0}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:9}
 @media (max-width:900px){.live{grid-template-columns:1fr}.top .wrap{flex-direction:column;align-items:flex-start}}
