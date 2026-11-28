@@ -1,28 +1,86 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Tra số giveaway - Console Translator</title><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><style>
-:root{--bg:#f4f5f8;--card:#fff;--fg:#14161c;--mute:#667;--acc:#2f6bff;--ok:#12a150;--bad:#d33}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1015;--card:#191c24;--fg:#eef0f5;--mute:#99a;--acc:#5b8cff;--ok:#3ccf7a;--bad:#ff6b6b}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;display:flex;justify-content:center;padding:40px 16px}
-main{background:var(--card);border-radius:16px;padding:24px;max-width:520px;width:100%;box-sizing:border-box}
-h1{font-size:22px;margin:0 0 4px}p{color:var(--mute);margin:0 0 16px}
-form{display:flex;gap:8px}input{flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid #8884;background:transparent;color:inherit;font-size:28px;letter-spacing:4px;text-align:center}
-button{padding:12px 20px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-size:18px;cursor:pointer}
-#verdict{font-size:22px;font-weight:700;margin:20px 0 8px}.ok{color:var(--ok)}.bad{color:var(--bad)}
-.p{border:1px solid #8883;border-radius:12px;padding:12px;margin-top:10px}.p b{font-size:18px}.p q{display:block;color:var(--mute);font-size:14px;margin-top:4px}
-.p small{display:block;margin-top:4px;font-weight:600}
-</style></head><body><main>
-<h1>Tra số giveaway GTA VI</h1><p>Hợp lệ: bình luận có số và tag bạn bè, không chỉnh sửa. <span id="count"></span></p>
-<form id="f"><input id="n" inputmode="numeric" maxlength="3" placeholder="000" autocomplete="off" required><button>Tra</button></form>
+<title>Quay số giveaway GTA VI - Console Translator</title><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#0b0716;--card:#160f28;--line:#ffffff1a;--fg:#f6f1ff;--mute:#b3a8cc;--pink:#ff3d8b;--orange:#ffb04a;--teal:#38e1d4;--ok:#3ce38c;--bad:#ff6b7f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif}
+.hero{position:relative;min-height:340px;display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(180deg,#ff8a3d 0%,#ff3d8b 45%,#5b1f8c 80%,var(--bg) 100%)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.55;mix-blend-mode:luminosity}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b071600 30%,var(--bg) 100%)}
+.hero div{position:relative;z-index:1;max-width:760px;width:100%;margin:0 auto;padding:24px 16px}
+.kick{font-weight:800;letter-spacing:.18em;font-size:13px;color:var(--teal);margin:0}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(40px,9vw,76px);line-height:1;margin:6px 0 8px;letter-spacing:.01em;
+ background:linear-gradient(90deg,var(--orange),var(--pink) 55%,#c86bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{margin:0;color:#fff;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:8px 16px 60px}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;letter-spacing:.02em;margin:36px 0 12px}
+.notice{border:1px solid #ffb04a66;background:linear-gradient(90deg,#ffb04a1f,#ff3d8b14);border-radius:14px;padding:14px 16px;margin-top:20px}
+.notice b{color:var(--orange)}
+.prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.prize{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.prize .t{font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:.02em}
+.prize .n{font-size:13px;color:var(--mute);font-weight:600}
+.prize .g{margin-top:8px}
+.prize.first{border-color:var(--orange);background:linear-gradient(160deg,#ffb04a26,var(--card) 60%)}
+.prize.first .t{color:var(--orange)}.prize.second .t{color:var(--pink)}.prize.third .t{color:var(--teal)}
+.money{display:block;font-family:Anton,Impact,sans-serif;font-size:34px;line-height:1.1;color:#fff}
+.old{color:var(--mute);text-decoration:line-through;font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+form{display:flex;gap:8px}
+input{flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#0006;color:inherit;font:400 40px/1 Anton,Impact,sans-serif;letter-spacing:8px;text-align:center}
+input:focus{outline:2px solid var(--pink);border-color:transparent}
+button{padding:12px 22px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--orange),var(--pink));color:#fff;font:800 18px 'Be Vietnam Pro',sans-serif;cursor:pointer}
+#verdict{font-size:22px;font-weight:800;margin:16px 0 4px}#verdict:empty{display:none}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.p{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding:10px 0}
+.p:first-child{border-top:0}
+.num{flex:none;width:56px;text-align:center;font:400 22px/1.3 Anton,Impact,sans-serif;color:var(--teal)}
+.lose .num{color:var(--mute)}
+.p b{display:block}.p q{display:block;color:var(--mute);font-size:14px}.p q:before,.p q:after{content:""}
+.why{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;color:var(--bad);background:#ff6b7f1a;border-radius:6px;padding:1px 8px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{background:#ffffff12;font-size:15px;padding:8px 14px}.tabs button.on{background:linear-gradient(90deg,var(--orange),var(--pink))}
+#filter{font:400 16px 'Be Vietnam Pro',sans-serif;letter-spacing:0;text-align:left;width:100%;margin-bottom:8px;padding:10px 12px}
+.rules{color:var(--mute);font-size:14px;margin:10px 0 0;padding-left:18px}
+footer{color:var(--mute);font-size:12px;text-align:center;margin-top:40px}
+@media (max-width:600px){.prizes{grid-template-columns:1fr}.hero{min-height:280px}}
+</style></head><body>
+<header class="hero"><img src="../media/gta6-art.jpg?v=1" alt=""><div>
+<p class="kick">CONSOLE TRANSLATOR · GIVEAWAY</p><h1>GTA VI<br>TIẾNG VIỆT</h1><p class="sub">Quay số trực tiếp trên livestream, 14 giải, chắc chắn có người trúng.</p></div></header>
+<main>
+<div class="notice"><b>Thay đổi giải nhất:</b> giveaway quay chậm hơn dự kiến, nhiều anh em đã tự mua GTA VI rồi, nên giải nhất đổi từ acc share GTA VI Deluxe thành <b>700.000đ</b>.</div>
+
+<h2>Giải thưởng</h2>
+<div class="prizes">
+<div class="prize first"><div class="t">Giải nhất</div><div class="n">1 người</div><div class="g"><span class="money">700.000đ</span>+ PRO trọn đời iPhone và Android<br><span class="old">Acc share GTA VI Deluxe</span></div></div>
+<div class="prize second"><div class="t">Giải nhì</div><div class="n">3 người</div><div class="g">PRO trọn đời cả iPhone và Android</div></div>
+<div class="prize third"><div class="t">Giải ba</div><div class="n">10 người</div><div class="g">PRO trọn đời iPhone hoặc Android</div></div>
+</div>
+
+<h2>Tra số trúng</h2>
+<div class="box"><form id="f"><input id="n" inputmode="numeric" maxlength="3" placeholder="000" autocomplete="off" required><button>Tra</button></form>
 <div id="verdict"></div><div id="out"></div>
-<h2 style="font-size:18px;margin:28px 0 0">Danh sách hợp lệ</h2><div id="list"></div>
+<ul class="rules"><li>Hợp lệ: bình luận có 1 số từ 000 đến 999, có tag bạn bè, không chỉnh sửa.</li>
+<li>Quay giải ba trước, rồi giải nhì, giải nhất cuối. Mỗi người trúng 1 giải.</li>
+<li>Số không ai hợp lệ thì quay lại. Nhiều người cùng số thì quay phụ giữa họ.</li></ul></div>
+
+<h2>Danh sách bình luận</h2>
+<div class="box"><div class="tabs"><button id="tOk" class="on"></button><button id="tBad"></button></div>
+<input id="filter" placeholder="Tìm theo tên hoặc số" autocomplete="off"><div id="list"></div></div>
+<footer>Chương trình không liên quan và không được tài trợ bởi Facebook, Rockstar Games hay Sony.</footer>
 </main><script src="data.js"></script><script>
 const $=(i)=>document.getElementById(i),esc=(s)=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-const valid=ROWS.filter(r=>!r[3]).sort((a,b)=>a[0].localeCompare(b[0]));
-$('count').textContent=valid.length+' người hợp lệ.';
-$('list').innerHTML=valid.map(r=>'<div class="p"><b>'+r[0]+' · '+esc(r[1])+'</b><q>'+esc(r[2])+'</q></div>').join('');
+const byNum=(a,b)=>(a[0]||'zzz').localeCompare(b[0]||'zzz');
+const good=ROWS.filter(r=>!r[3]).sort(byNum),lost=ROWS.filter(r=>r[3]).sort(byNum);
+const item=(r)=>'<div class="p'+(r[3]?' lose':'')+'"><span class="num">'+(r[0]||'—')+'</span><div><b>'+esc(r[1])+'</b><q>'+esc(r[2])+'</q>'+(r[3]?'<span class="why">Loại: '+esc(r[3])+'</span>':'')+'</div></div>';
+$('tOk').textContent='Hợp lệ ('+good.length+')';$('tBad').textContent='Bị loại ('+lost.length+')';
+let tab=good;const draw=()=>{const q=$('filter').value.trim().toLowerCase();$('list').innerHTML=tab.filter(r=>!q||(r[0]+' '+r[1]).toLowerCase().includes(q)).map(item).join('')||'<p class="bad">Không có ai.</p>'};
+$('tOk').onclick=()=>{tab=good;$('tOk').className='on';$('tBad').className='';draw()};
+$('tBad').onclick=()=>{tab=lost;$('tBad').className='on';$('tOk').className='';draw()};
+$('filter').oninput=draw;draw();
 $('f').onsubmit=(e)=>{e.preventDefault();const n=$('n').value.replace(/\D/g,'').padStart(3,'0');$('n').value=n;
  const all=ROWS.filter(r=>r[0]===n),ok=all.filter(r=>!r[3]),v=$('verdict');
  v.className=ok.length?'ok':'bad';
- v.textContent=ok.length===1?'Số '+n+': '+ok[0][1]+' trúng':ok.length>1?'Số '+n+': '+ok.length+' người hợp lệ, quay phụ giữa họ':all.length?'Số '+n+': không ai hợp lệ, quay tiếp':'Số '+n+': không ai chọn, quay tiếp';
- $('out').innerHTML=all.map(r=>'<div class="p"><b>'+esc(r[1])+'</b><q>'+esc(r[2])+'</q><small class="'+(r[3]?'bad':'ok')+'">'+(r[3]?'Loại: '+esc(r[3]):'Hợp lệ')+'</small></div>').join('')};
+ v.textContent=ok.length===1?'Số '+n+': '+ok[0][1]+' trúng!':ok.length>1?'Số '+n+': '+ok.length+' người hợp lệ, quay phụ giữa họ':all.length?'Số '+n+': không ai hợp lệ, quay tiếp':'Số '+n+': không ai chọn, quay tiếp';
+ $('out').innerHTML=all.map(item).join('')};
 </script></body></html>
