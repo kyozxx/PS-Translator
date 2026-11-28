@@ -36,7 +36,7 @@ button{padding:12px 22px;border:0;border-radius:12px;background:#b8507a;color:#f
 .p:first-child{border-top:0}
 .num{flex:none;width:56px;text-align:center;font:400 22px/1.3 Anton,Impact,sans-serif;color:var(--teal)}
 .lose .num{color:var(--mute)}
-.p b{display:block}.p q{display:block;color:var(--mute);font-size:14px}.p q:before,.p q:after{content:""}
+.p b{display:block}a{color:inherit;text-decoration-color:#9a91ad80;text-underline-offset:3px}a:hover{color:var(--orange)}.p q{display:block;color:var(--mute);font-size:14px}.p q:before,.p q:after{content:""}
 .why{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;color:var(--bad);background:#ff6b7f1a;border-radius:6px;padding:1px 8px}
 .tabs{display:flex;gap:8px;margin-bottom:12px}
 .tabs button{background:#ffffff12;font-size:15px;padding:8px 14px}.tabs button.on{background:#b8507a}
@@ -55,7 +55,7 @@ button{padding:12px 22px;border:0;border-radius:12px;background:#b8507a;color:#f
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
 #spin{font-size:22px;padding:14px 44px;margin-top:8px}#spin:disabled{opacity:.45;cursor:default}
 #log{max-height:120px;overflow:auto;font-size:13px;color:var(--mute);margin-top:12px;text-align:left}
-.res h3{margin:14px 0 4px;font-size:16px}.res ol{margin:0;padding-left:22px}.res li{padding:2px 0}
+.res{text-align:left;max-width:360px;margin:0 auto}.res h3{margin:14px 0 4px;font-size:16px}.res ol{margin:0;padding-left:22px}.res li{padding:2px 0}
 .res li span{color:var(--teal);font-family:Anton,Impact,sans-serif;margin-right:6px}
 .reset{background:#ffffff12;font-size:13px;padding:6px 12px;margin-top:14px}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:9}
@@ -98,7 +98,8 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:40px}
 const $=(i)=>document.getElementById(i),esc=(s)=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const byNum=(a,b)=>(a[0]||'zzz').localeCompare(b[0]||'zzz');
 const good=ROWS.filter(r=>!r[3]).sort(byNum),lost=ROWS.filter(r=>r[3]).sort(byNum);
-const item=(r)=>'<div class="p'+(r[3]?' lose':'')+'"><span class="num">'+(r[0]||'—')+'</span><div><b>'+esc(r[1])+'</b><q>'+esc(r[2])+'</q>'+(r[3]?'<span class="why">Loại: '+esc(r[3])+'</span>':'')+'</div></div>';
+const fb=(name,url)=>url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+' ↗</a>':esc(name);
+const item=(r)=>'<div class="p'+(r[3]?' lose':'')+'"><span class="num">'+(r[0]||'—')+'</span><div><b>'+fb(r[1],r[4])+'</b><q>'+esc(r[2])+'</q>'+(r[3]?'<span class="why">Loại: '+esc(r[3])+'</span>':'')+'</div></div>';
 $('tOk').textContent='Hợp lệ ('+good.length+')';$('tBad').textContent='Bị loại ('+lost.length+')';
 let tab=good;const draw=()=>{const q=$('filter').value.trim().toLowerCase();$('list').innerHTML=tab.filter(r=>!q||(r[0]+' '+r[1]).toLowerCase().includes(q)).map(item).join('')||'<p class="bad">Không có ai.</p>'};
 $('tOk').onclick=()=>{tab=good;$('tOk').className='on';$('tBad').className='';draw()};
@@ -120,7 +121,7 @@ const current=()=>{let i=0;for(const[k,n]of PRIZES){const c=wins.filter(w=>w.p==
 const reels=[...document.querySelectorAll('.reels span')];
 const show=()=>{const c=current();$('prizeNow').textContent=c?c[0]+' · lượt '+c[1]+'/'+c[2]:'Đã quay xong 14 giải';$('spin').disabled=!c;
  $('log').innerHTML=logs.slice().reverse().map(esc).join('<br>');
- $('res').innerHTML=PRIZES.slice().reverse().map(([k])=>{const w=wins.filter(x=>x.p===k);return w.length?'<h3>'+k+'</h3><ol>'+w.map(x=>'<li><span>'+x.num+'</span>'+esc(x.name)+'</li>').join('')+'</ol>':''}).join('')};
+ $('res').innerHTML=PRIZES.slice().reverse().map(([k])=>{const w=wins.filter(x=>x.p===k);return w.length?'<h3>'+k+'</h3><ol>'+w.map(x=>'<li><span>'+x.num+'</span>'+fb(x.name,x.fb)+'</li>').join('')+'</ol>':''}).join('')};
 async function roll(num,fast){const d=num.split(''),t=fast?[350,550,750]:[1100,1600,2100];reels.forEach(r=>r.className='');
  const iv=setInterval(()=>reels.forEach(r=>{if(!r.className)r.textContent=rand(10)}),55);
  await Promise.all(reels.map((r,i)=>sleep(t[i]).then(()=>{r.textContent=d[i];r.className='stop'})));clearInterval(iv)}
@@ -133,8 +134,8 @@ async function spin(){const c=current();if(!c)return;$('spin').disabled=true;$('
   const cands=good.filter(r=>r[0]===num&&!taken.has(r[0]+'|'+r[1]));
   if(!cands.length){logs.push(c[0]+': số '+num+', không ai hợp lệ, quay tiếp');save();show();$('spin').disabled=true;$('status').textContent='Số '+num+': không ai hợp lệ, quay tiếp...';await sleep(800);continue}
   const w=cands.length>1?await pickAmong(cands):cands[0];
-  wins.push({p:c[0],num,name:w[1]});logs.push(c[0]+': số '+num+' → '+w[1]+(cands.length>1?' (quay phụ giữa '+cands.length+' người)':''));save();
-  $('status').textContent=c[0]+' thuộc về';$('winner').innerHTML='<div class="w"><b>'+esc(w[1])+'</b><small>Số '+num+' · '+esc(w[2])+'</small></div>';confetti();show();return}}
+  wins.push({p:c[0],num,name:w[1],fb:w[4]});logs.push(c[0]+': số '+num+' → '+w[1]+(cands.length>1?' (quay phụ giữa '+cands.length+' người)':''));save();
+  $('status').textContent=c[0]+' thuộc về';$('winner').innerHTML='<div class="w"><b>'+fb(w[1],w[4])+'</b><small>Số '+num+' · '+esc(w[2])+'</small></div>';confetti();show();return}}
 $('spin').onclick=spin;
 $('reset').onclick=()=>{if(confirm('Xóa toàn bộ kết quả đã quay trên máy này?')){wins=[];logs=[];save();$('winner').innerHTML='';$('sub').textContent='';$('status').textContent='Bấm Quay để bắt đầu.';reels.forEach(r=>{r.textContent=0;r.className=''});show()}};
 function confetti(){const cv=$('fx'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const col=['#e0a35c','#d9608f','#6cc7bf','#e9e4f2'];
