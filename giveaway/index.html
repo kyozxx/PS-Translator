@@ -4,27 +4,34 @@
 :root{--bg:#2e2645;--card:#3d3359;--line:#ffffff26;--fg:#f4f0fa;--mute:#c3bad6;--pink:#d9608f;--orange:#e0a35c;--teal:#6cc7bf;--ok:#5cc98b;--bad:#e07a88}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif}
-.hero{position:relative;min-height:340px;display:flex;align-items:flex-end;overflow:hidden;background:#3d3359}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.6}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#2e264500 20%,var(--bg) 100%)}
-.hero div{position:relative;z-index:1;max-width:760px;width:100%;margin:0 auto;padding:24px 16px}
-.kick{font-weight:800;letter-spacing:.18em;font-size:13px;color:var(--teal);margin:0}
-h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(40px,9vw,76px);line-height:1;margin:6px 0 8px;letter-spacing:.01em;
- color:#fff;text-shadow:2px 2px 0 #d9608f99}
-.hero p.sub{margin:0;color:#fff;opacity:.9}
-main{max-width:760px;margin:0 auto;padding:8px 16px 60px}
+.top{position:relative;overflow:hidden;background:#3d3359}
+.top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;opacity:.45}
+.top:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2e2645f0 0%,#2e2645a0 55%,#2e264580 100%)}
+.top .wrap{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:18px;padding-bottom:18px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:16px;padding-right:16px}
+.kick{font-weight:800;letter-spacing:.18em;font-size:12px;color:var(--teal);margin:0}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(34px,5vw,56px);line-height:1;margin:4px 0 0;letter-spacing:.01em;color:#fff;text-shadow:2px 2px 0 #d9608f99}
 h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;letter-spacing:.02em;margin:36px 0 12px}
-.notice{border:1px solid #e0a35c40;background:#e0a35c10;border-radius:14px;padding:14px 16px;margin-top:20px}
+main{padding-bottom:60px}.below{max-width:760px}
+.notice{max-width:480px;border:1px solid #e0a35c55;background:#2e2645cc;border-radius:14px;padding:12px 14px;font-size:14px}
 .notice b{color:var(--orange)}
-.prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.prize{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.live{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:stretch}
+.side{display:grid;gap:10px;align-content:start}
+.prize{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;transition:border-color .3s,box-shadow .3s}
+.prize.now{border-color:var(--orange);box-shadow:0 0 0 3px #e0a35c33}
+.prize .h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .prize .t{font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:.02em}
 .prize .n{font-size:13px;color:var(--mute);font-weight:600}
-.prize .g{margin-top:8px}
-.prize.first{border-color:var(--orange);background:var(--card)}
+.prize .g{font-size:14px;color:var(--mute)}
 .prize.first .t{color:var(--orange)}.prize.second .t{color:var(--pink)}.prize.third .t{color:var(--teal)}
-.money{display:block;font-family:Anton,Impact,sans-serif;font-size:34px;line-height:1.1;color:var(--fg)}
-.old{color:var(--mute);text-decoration:line-through;font-size:13px}
+.money{font-family:Anton,Impact,sans-serif;font-size:22px;color:var(--fg)}
+.old{color:var(--mute);text-decoration:line-through;font-size:12px}
+.slots{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.third .slots{grid-template-columns:1fr 1fr;column-gap:12px}
+.slots li{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 8px;border-radius:8px;background:#0002}
+.slots li.e{color:#ffffff40}
+.slots li span{color:var(--teal);font-family:Anton,Impact,sans-serif;margin-right:6px}
+.slots li.fresh{animation:pop .5s ease-out;background:#e0a35c26}
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
 form{display:flex;gap:8px}
 input{flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#0006;color:inherit;font:400 40px/1 Anton,Impact,sans-serif;letter-spacing:8px;text-align:center}
@@ -42,47 +49,36 @@ button{padding:12px 22px;border:0;border-radius:12px;background:#b8507a;color:#f
 .tabs button{background:#ffffff12;font-size:15px;padding:8px 14px}.tabs button.on{background:#b8507a}
 #filter{font:400 16px 'Be Vietnam Pro',sans-serif;letter-spacing:0;text-align:left;width:100%;margin-bottom:8px;padding:10px 12px}
 .rules{color:var(--mute);font-size:14px;margin:10px 0 0;padding-left:18px}
-.stage{text-align:center;padding:24px 18px}
-#prizeNow{font-family:Anton,Impact,sans-serif;font-size:26px;letter-spacing:.03em;color:var(--orange)}
-.reels{display:flex;justify-content:center;gap:10px;margin:16px 0}
-.reels span{width:84px;height:110px;display:grid;place-items:center;background:#0008;border:1px solid var(--line);border-radius:14px;font:400 72px/1 Anton,Impact,sans-serif;color:var(--fg);transition:color .2s,border-color .2s}
+.stage{text-align:center;padding:28px 18px;display:flex;flex-direction:column;justify-content:center}
+#prizeNow{font-family:Anton,Impact,sans-serif;font-size:34px;letter-spacing:.03em;color:var(--orange)}
+.reels{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.reels span{width:120px;height:160px;display:grid;place-items:center;background:#0008;border:1px solid var(--line);border-radius:14px;font:400 110px/1 Anton,Impact,sans-serif;color:var(--fg);transition:color .2s,border-color .2s}
 .reels span.stop{color:var(--orange);border-color:#e0a35c80}
-#status{min-height:28px;color:var(--mute);font-weight:600}
+#status{min-height:28px;color:var(--mute);font-weight:600;font-size:18px}
 #winner{min-height:0;margin:10px 0}
 #winner .w{display:inline-block;padding:14px 22px;border-radius:16px;border:1px solid #e0a35c80;background:#e0a35c14;animation:pop .5s ease-out}
-#winner .w b{display:block;font-size:28px;color:var(--fg)}#winner .w small{color:var(--mute)}
-#sub{font-size:22px;font-weight:800;color:var(--pink);min-height:0}
+#winner .w b{display:block;font-size:36px;color:var(--fg)}#winner .w small{color:var(--mute)}
+#sub{font-size:30px;font-weight:800;color:var(--pink);min-height:0}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
-#spin{font-size:22px;padding:14px 44px;margin-top:8px}#spin:disabled{opacity:.45;cursor:default}
-#log{max-height:120px;overflow:auto;font-size:13px;color:var(--mute);margin-top:12px;text-align:left}
-.res{text-align:left;max-width:360px;margin:0 auto}.res h3{margin:14px 0 4px;font-size:16px}.res ol{margin:0;padding-left:22px}.res li{padding:2px 0}
-.res li span{color:var(--teal);font-family:Anton,Impact,sans-serif;margin-right:6px}
-.reset{background:#ffffff12;font-size:13px;padding:6px 12px;margin-top:14px}
+#spin{font-size:26px;padding:16px 64px;margin:10px auto 0}#spin:disabled{opacity:.45;cursor:default}
+#log{max-height:96px;overflow:auto;font-size:13px;color:var(--mute);margin-top:12px;text-align:left}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:9}
-@media (max-width:600px){.reels span{width:64px;height:86px;font-size:54px}}
+@media (max-width:900px){.live{grid-template-columns:1fr}.top .wrap{flex-direction:column;align-items:flex-start}}
+@media (max-width:600px){.reels span{width:76px;height:100px;font-size:68px}#spin{padding:14px 44px}}
 footer{color:var(--mute);font-size:12px;text-align:center;margin-top:40px}
-@media (max-width:600px){.prizes{grid-template-columns:1fr}.hero{min-height:280px}}
 </style></head><body>
-<header class="hero"><img src="../media/gta6-art.jpg?v=1" alt=""><div>
-<p class="kick">CONSOLE TRANSLATOR · GIVEAWAY</p><h1>GTA VI<br>TIẾNG VIỆT</h1><p class="sub">Quay số trực tiếp trên livestream, 14 giải, chắc chắn có người trúng.</p></div></header>
-<main>
-<div class="notice"><b>Thay đổi giải nhất:</b> giveaway quay chậm hơn dự kiến, nhiều anh em đã tự mua GTA VI rồi, nên giải nhất đổi từ acc share GTA VI Deluxe thành <b>700.000đ</b>.</div>
-
-<h2>Giải thưởng</h2>
-<div class="prizes">
-<div class="prize first"><div class="t">Giải nhất</div><div class="n">1 người</div><div class="g"><span class="money">700.000đ</span>+ PRO trọn đời iPhone và Android<br><span class="old">Acc share GTA VI Deluxe</span></div></div>
-<div class="prize second"><div class="t">Giải nhì</div><div class="n">3 người</div><div class="g">PRO trọn đời cả iPhone và Android</div></div>
-<div class="prize third"><div class="t">Giải ba</div><div class="n">10 người</div><div class="g">PRO trọn đời iPhone hoặc Android</div></div>
-</div>
-
-<h2>Quay số</h2>
-<div class="box stage"><div id="prizeNow"></div>
+<header class="top"><img src="../media/gta6-art.jpg?v=1" alt=""><div class="wrap">
+<div><p class="kick">CONSOLE TRANSLATOR · GIVEAWAY · 14 GIẢI</p><h1>GTA VI TIẾNG VIỆT</h1></div>
+<div class="notice"><b>Thay đổi giải nhất:</b> giveaway quay chậm hơn dự kiến, nhiều anh em đã tự mua GTA VI rồi, nên giải nhất đổi từ acc share GTA VI Deluxe thành <b>700.000đ</b>.</div></div></header>
+<main class="wrap">
+<div class="live">
+<section class="box stage"><div id="prizeNow"></div>
 <div class="reels"><span>0</span><span>0</span><span>0</span></div>
 <div id="status">Bấm Quay để bắt đầu.</div><div id="sub"></div><div id="winner"></div>
-<button id="spin">Quay</button><div id="log"></div>
-<div class="res" id="res"></div><button class="reset" id="reset">Làm lại từ đầu</button></div>
+<button id="spin">Quay</button><div id="log"></div><button class="reset" id="reset">Làm lại từ đầu</button></section>
+<aside class="side" id="side"></aside></div>
 <canvas id="fx"></canvas>
-
+<div class="below">
 <h2>Tra số trúng</h2>
 <div class="box"><form id="f"><input id="n" inputmode="numeric" maxlength="3" placeholder="000" autocomplete="off" required><button>Tra</button></form>
 <div id="verdict"></div><div id="out"></div>
@@ -93,7 +89,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:40px}
 <h2>Danh sách bình luận</h2>
 <div class="box"><div class="tabs"><button id="tOk" class="on"></button><button id="tBad"></button></div>
 <input id="filter" placeholder="Tìm theo tên hoặc số" autocomplete="off"><div id="list"></div></div>
-<footer>Chương trình không liên quan và không được tài trợ bởi Facebook, Rockstar Games hay Sony.</footer>
+</div><footer>Chương trình không liên quan và không được tài trợ bởi Facebook, Rockstar Games hay Sony.</footer>
 </main><script src="data.js?v=2"></script><script>
 const $=(i)=>document.getElementById(i),esc=(s)=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const byNum=(a,b)=>(a[0]||'zzz').localeCompare(b[0]||'zzz');
@@ -112,16 +108,18 @@ $('f').onsubmit=(e)=>{e.preventDefault();const n=$('n').value.replace(/\D/g,'').
  $('out').innerHTML=all.map(item).join('')};
 
 // Draw: giải ba x10, nhì x3, nhất x1 (rules order). Fair: crypto random, rejection sampling.
-const PRIZES=[['Giải ba',10],['Giải nhì',3],['Giải nhất',1]],KEY='gw-gta6-draw';
+const PRIZES=[['Giải ba',10],['Giải nhì',3],['Giải nhất',1]],INFO={'Giải nhất':['first','<span class="money">700.000đ</span> + PRO trọn đời iPhone và Android <span class="old">Acc share GTA VI Deluxe</span>'],'Giải nhì':['second','PRO trọn đời cả iPhone và Android'],'Giải ba':['third','PRO trọn đời iPhone hoặc Android']},KEY='gw-gta6-draw';
 const rand=(n)=>{const a=new Uint32Array(1),lim=Math.floor(2**32/n)*n;do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n};
 const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
-let wins=[],logs=[];try{const s=JSON.parse(localStorage.getItem(KEY));if(s){wins=s.wins;logs=s.logs}}catch{}
+let wins=[],logs=[],fresh=null;try{const s=JSON.parse(localStorage.getItem(KEY));if(s){wins=s.wins;logs=s.logs}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({wins,logs}))}catch{}};
 const current=()=>{let i=0;for(const[k,n]of PRIZES){const c=wins.filter(w=>w.p===k).length;if(c<n)return[k,c+1,n];i++}return null};
 const reels=[...document.querySelectorAll('.reels span')];
 const show=()=>{const c=current();$('prizeNow').textContent=c?c[0]+' · lượt '+c[1]+'/'+c[2]:'Đã quay xong 14 giải';$('spin').disabled=!c;
  $('log').innerHTML=logs.slice().reverse().map(esc).join('<br>');
- $('res').innerHTML=PRIZES.slice().reverse().map(([k])=>{const w=wins.filter(x=>x.p===k);return w.length?'<h3>'+k+'</h3><ol>'+w.map(x=>'<li><span>'+x.num+'</span>'+fb(x.name,x.fb)+'</li>').join('')+'</ol>':''}).join('')};
+ $('side').innerHTML=PRIZES.slice().reverse().map(([k,n])=>{const w=wins.filter(x=>x.p===k),[cls,g]=INFO[k];
+  return '<div class="prize '+cls+(c&&c[0]===k?' now':'')+'"><div class="h"><span class="t">'+k+'</span><span class="n">'+w.length+'/'+n+' người</span></div><div class="g">'+g+'</div><ol class="slots">'+
+  Array.from({length:n},(_,i)=>w[i]?'<li'+(w[i]===fresh?' class="fresh"':'')+'><span>'+w[i].num+'</span>'+fb(w[i].name,w[i].fb)+'</li>':'<li class="e">'+(i+1)+'. —</li>').join('')+'</ol></div>'}).join('')};
 async function roll(num,fast){const d=num.split(''),t=fast?[350,550,750]:[1100,1600,2100];reels.forEach(r=>r.className='');
  const iv=setInterval(()=>reels.forEach(r=>{if(!r.className)r.textContent=rand(10)}),55);
  await Promise.all(reels.map((r,i)=>sleep(t[i]).then(()=>{r.textContent=d[i];r.className='stop'})));clearInterval(iv)}
@@ -134,7 +132,7 @@ async function spin(){const c=current();if(!c)return;$('spin').disabled=true;$('
   const cands=good.filter(r=>r[0]===num&&!taken.has(r[0]+'|'+r[1]));
   if(!cands.length){logs.push(c[0]+': số '+num+', không ai hợp lệ, quay tiếp');save();show();$('spin').disabled=true;$('status').textContent='Số '+num+': không ai hợp lệ, quay tiếp...';await sleep(800);continue}
   const w=cands.length>1?await pickAmong(cands):cands[0];
-  wins.push({p:c[0],num,name:w[1],fb:w[4]});logs.push(c[0]+': số '+num+' → '+w[1]+(cands.length>1?' (quay phụ giữa '+cands.length+' người)':''));save();
+  fresh={p:c[0],num,name:w[1],fb:w[4]};wins.push(fresh);logs.push(c[0]+': số '+num+' → '+w[1]+(cands.length>1?' (quay phụ giữa '+cands.length+' người)':''));save();
   $('status').textContent=c[0]+' thuộc về';$('winner').innerHTML='<div class="w"><b>'+fb(w[1],w[4])+'</b><small>Số '+num+' · '+esc(w[2])+'</small></div>';confetti();show();return}}
 $('spin').onclick=spin;
 $('reset').onclick=()=>{if(confirm('Xóa toàn bộ kết quả đã quay trên máy này?')){wins=[];logs=[];save();$('winner').innerHTML='';$('sub').textContent='';$('status').textContent='Bấm Quay để bắt đầu.';reels.forEach(r=>{r.textContent=0;r.className=''});show()}};
