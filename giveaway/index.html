@@ -91,7 +91,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:40px}
 <div class="box"><div class="tabs"><button id="tOk" class="on"></button><button id="tBad"></button></div>
 <input id="filter" placeholder="Tìm theo tên hoặc số" autocomplete="off"><div id="list"></div></div>
 </div><footer>Chương trình không liên quan và không được tài trợ bởi Facebook, Rockstar Games hay Sony.</footer>
-</main><script src="data.js?v=2"></script><script>
+</main><script src="data.js?v=3"></script><script>
 const $=(i)=>document.getElementById(i),esc=(s)=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const byNum=(a,b)=>(a[0]||'zzz').localeCompare(b[0]||'zzz');
 const good=ROWS.filter(r=>!r[3]).sort(byNum),lost=ROWS.filter(r=>r[3]).sort(byNum);
