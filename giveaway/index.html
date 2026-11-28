@@ -3,22 +3,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet"><style>
 :root{--bg:#2e2645;--card:#3d3359;--line:#ffffff26;--fg:#f4f0fa;--mute:#c3bad6;--pink:#d9608f;--orange:#e0a35c;--teal:#6cc7bf;--ok:#5cc98b;--bad:#e07a88}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif}
-.top{position:relative;overflow:hidden;background:#3d3359}
-.top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;opacity:.45}
-.top:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2e2645f0 0%,#2e2645a0 55%,#2e264580 100%)}
+body{margin:0;background:#2e2645 url(bg.jpg) center/cover fixed;color:var(--fg);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#1c123366,#1c1233aa)}
+.glass,.box,.prize,.notice,.top .wrap{background:linear-gradient(135deg,#ffffff2e,#ffffff0d);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid #ffffff55;box-shadow:inset 0 1px 0 #ffffff80,inset 0 -1px 0 #ffffff1a,0 10px 30px #1006}
+.top{padding-top:12px}.top .wrap{border-radius:20px;max-width:1208px}
+.stage{background:linear-gradient(135deg,#2a1d4a99,#2a1d4a66)}
 .top .wrap{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:12px;padding-bottom:12px}
 .wrap{max-width:1240px;margin:0 auto;padding-left:16px;padding-right:16px}
 .kick{font-weight:800;letter-spacing:.18em;font-size:12px;color:var(--teal);margin:0}
-h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(34px,5vw,56px);line-height:1;margin:4px 0 0;letter-spacing:.01em;color:#fff;text-shadow:2px 2px 0 #d9608f99}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(34px,5vw,56px);line-height:1;margin:4px 0 0;letter-spacing:.01em;color:#fff;text-shadow:2px 2px 0 #d9608f99,0 2px 18px #0009}
 h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;letter-spacing:.02em;margin:36px 0 12px}
 main{padding-bottom:60px}.below{max-width:760px}
-.notice{max-width:480px;border:1px solid #e0a35c55;background:#2e2645cc;border-radius:14px;padding:12px 14px;font-size:14px}
+.notice{max-width:480px;border-radius:14px;padding:12px 14px;font-size:14px}
 .notice b{color:var(--orange)}
 .live{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:12px;align-items:stretch}
 .side{display:grid;gap:10px;align-content:start}
-.prize{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 14px;transition:border-color .3s,box-shadow .3s}
-.prize.now{border-color:var(--orange);box-shadow:0 0 0 3px #e0a35c33}
+.prize{border-radius:16px;padding:9px 14px;transition:border-color .3s,box-shadow .3s}
+.prize.now{border-color:var(--orange);box-shadow:inset 0 1px 0 #ffffff80,0 0 0 3px #e0a35c55,0 10px 30px #1006}
 .prize .h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .prize .t{font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:.02em}
 .prize .n{font-size:13px;color:var(--mute);font-weight:600}
@@ -28,13 +29,13 @@ main{padding-bottom:60px}.below{max-width:760px}
 .old{color:var(--mute);text-decoration:line-through;font-size:12px}
 .slots{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
 .third .slots{grid-template-columns:1fr 1fr;column-gap:12px}
-.slots li{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 8px;border-radius:8px;background:#0002}
+.slots li{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 8px;border-radius:8px;background:#1006}
 .slots li.e{color:#ffffff40}
 .slots li span{color:var(--teal);font-family:Anton,Impact,sans-serif;margin-right:6px}
 .slots li.fresh{animation:pop .5s ease-out;background:#e0a35c26}
-.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.box{border-radius:20px;padding:18px}
 form{display:flex;gap:8px}
-input{flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#0006;color:inherit;font:400 40px/1 Anton,Impact,sans-serif;letter-spacing:8px;text-align:center}
+input{flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid #ffffff40;background:#140c2699;color:inherit;font:400 40px/1 Anton,Impact,sans-serif;letter-spacing:8px;text-align:center}
 input:focus{outline:2px solid var(--pink);border-color:transparent}
 button{padding:12px 22px;border:0;border-radius:12px;background:#b8507a;color:#fff;font:800 18px 'Be Vietnam Pro',sans-serif;cursor:pointer}
 #verdict{font-size:22px;font-weight:800;margin:16px 0 4px}#verdict:empty{display:none}
@@ -52,7 +53,7 @@ button{padding:12px 22px;border:0;border-radius:12px;background:#b8507a;color:#f
 .stage{text-align:center;padding:16px 18px;display:flex;flex-direction:column;justify-content:center}
 #prizeNow{font-family:Anton,Impact,sans-serif;font-size:34px;letter-spacing:.03em;color:var(--orange)}
 .reels{display:flex;justify-content:center;gap:14px;margin:12px 0}
-.reels span{width:110px;height:140px;display:grid;place-items:center;background:#0008;border:1px solid var(--line);border-radius:14px;font:400 96px/1 Anton,Impact,sans-serif;color:var(--fg);transition:color .2s,border-color .2s}
+.reels span{width:110px;height:140px;display:grid;place-items:center;background:#140c2699;border:1px solid #ffffff40;box-shadow:inset 0 2px 10px #0008,inset 0 1px 0 #ffffff30;border-radius:16px;font:400 96px/1 Anton,Impact,sans-serif;color:var(--fg);transition:color .2s,border-color .2s}
 .reels span.stop{color:var(--orange);border-color:#e0a35c80}
 #status{min-height:28px;color:var(--mute);font-weight:600;font-size:18px}
 #winner{min-height:0;margin:10px 0}
@@ -68,7 +69,7 @@ button{padding:12px 22px;border:0;border-radius:12px;background:#b8507a;color:#f
 @media (max-width:600px){.reels span{width:76px;height:100px;font-size:68px}#spin{padding:14px 44px}}
 footer{color:var(--mute);font-size:12px;text-align:center;margin-top:40px}
 </style></head><body>
-<header class="top"><img src="../media/gta6-art.jpg?v=1" alt=""><div class="wrap">
+<header class="top"><div class="wrap">
 <div><p class="kick">CONSOLE TRANSLATOR · GIVEAWAY · 14 GIẢI</p><h1>GTA VI TIẾNG VIỆT</h1></div>
 <div class="notice"><b>Thay đổi giải nhất:</b> giveaway quay chậm hơn dự kiến, nhiều anh em đã tự mua GTA VI rồi, nên giải nhất đổi từ acc share GTA VI Deluxe thành <b>700.000đ</b>.</div></div></header>
 <main class="wrap">
