@@ -1,0 +1,25 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Tra số giveaway - Console Translator</title><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><style>
+:root{--bg:#f4f5f8;--card:#fff;--fg:#14161c;--mute:#667;--acc:#2f6bff;--ok:#12a150;--bad:#d33}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1015;--card:#191c24;--fg:#eef0f5;--mute:#99a;--acc:#5b8cff;--ok:#3ccf7a;--bad:#ff6b6b}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;display:flex;justify-content:center;padding:40px 16px}
+main{background:var(--card);border-radius:16px;padding:24px;max-width:520px;width:100%;box-sizing:border-box}
+h1{font-size:22px;margin:0 0 4px}p{color:var(--mute);margin:0 0 16px}
+form{display:flex;gap:8px}input{flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid #8884;background:transparent;color:inherit;font-size:28px;letter-spacing:4px;text-align:center}
+button{padding:12px 20px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-size:18px;cursor:pointer}
+#verdict{font-size:22px;font-weight:700;margin:20px 0 8px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.p{border:1px solid #8883;border-radius:12px;padding:12px;margin-top:10px}.p b{font-size:18px}.p q{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.p small{display:block;margin-top:4px;font-weight:600}
+</style></head><body><main>
+<h1>Tra số giveaway GTA VI</h1><p>Hợp lệ: bình luận có số và tag bạn bè, không chỉnh sửa. <span id="count"></span></p>
+<form id="f"><input id="n" inputmode="numeric" maxlength="3" placeholder="000" autocomplete="off" required><button>Tra</button></form>
+<div id="verdict"></div><div id="out"></div>
+</main><script src="data.js"></script><script>
+const $=(i)=>document.getElementById(i),esc=(s)=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+$('count').textContent=ROWS.filter(r=>!r[3]).length+' người hợp lệ.';
+$('f').onsubmit=(e)=>{e.preventDefault();const n=$('n').value.replace(/\D/g,'').padStart(3,'0');$('n').value=n;
+ const all=ROWS.filter(r=>r[0]===n),ok=all.filter(r=>!r[3]),v=$('verdict');
+ v.className=ok.length?'ok':'bad';
+ v.textContent=ok.length===1?'Số '+n+': '+ok[0][1]+' trúng':ok.length>1?'Số '+n+': '+ok.length+' người hợp lệ, quay phụ giữa họ':all.length?'Số '+n+': không ai hợp lệ, quay tiếp':'Số '+n+': không ai chọn, quay tiếp';
+ $('out').innerHTML=all.map(r=>'<div class="p"><b>'+esc(r[1])+'</b><q>'+esc(r[2])+'</q><small class="'+(r[3]?'bad':'ok')+'">'+(r[3]?'Loại: '+esc(r[3]):'Hợp lệ')+'</small></div>').join('')};
+</script></body></html>
