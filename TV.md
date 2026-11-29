@@ -107,7 +107,7 @@ Muốn tắt app: bấm **Tắt app** trong app TV.
 
 TV Xiaomi và Redmi bán ở Trung Quốc tự tắt app phụ đề bản thường: mở app lên là app bị đóng, hoặc phụ đề không bao giờ hiện. Dùng bản riêng dưới đây. TV Xiaomi bản quốc tế (Google TV, giao diện tiếng Anh/tiếng Việt) dùng bản thường ở trên.
 
-Tải file **Console-Translator-TV-Mi.apk** (phiên bản 3.3.9-mi):
+Tải file **Console-Translator-TV-Mi.apk** (phiên bản 3.3.10-mi):
 
 ```
 https://api.kyozx.cloud/tv/latest-mi
