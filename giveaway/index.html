@@ -54,6 +54,8 @@ button{padding:12px 22px;border:0;border-radius:12px;background:#b8507a;color:#f
 .reels{display:flex;justify-content:center;gap:14px;margin:12px 0}
 .reels span{width:110px;height:140px;display:grid;place-items:center;background:#140c2699;border:1px solid #ffffff40;box-shadow:inset 0 2px 10px #0008,inset 0 1px 0 #ffffff30;border-radius:16px;font:400 96px/1 Anton,Impact,sans-serif;color:var(--fg);transition:color .2s,border-color .2s}
 .reels span.stop{color:var(--orange);border-color:#e0a35c80}
+#count{font:400 72px/1 Anton,Impact,sans-serif;color:var(--fg);letter-spacing:.04em;margin:4px 0 2px}#count:empty{display:none}
+.viewer #spin,.viewer #reset{display:none}
 #status{min-height:28px;color:var(--mute);font-weight:600;font-size:18px}
 #winner{min-height:0;margin:10px 0}
 #winner .w{display:inline-block;padding:14px 22px;border-radius:16px;border:1px solid #e0a35c80;background:#e0a35c14;animation:pop .5s ease-out}
@@ -74,6 +76,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:40px}
 <main class="wrap">
 <div class="live">
 <section class="box stage"><div id="prizeNow"></div>
+<div id="count"></div>
 <div class="reels"><span>0</span><span>0</span><span>0</span></div>
 <div id="status">Bấm Quay để bắt đầu.</div><div id="sub"></div><div id="winner"></div>
 <button id="spin">Quay</button><div id="log"></div><button class="reset" id="reset">Làm lại từ đầu</button></section>
@@ -127,7 +130,8 @@ async function roll(num,fast){const d=num.split(''),t=fast?[350,550,750]:[1100,1
 async function pickAmong(c){let i=0,delay=60;$('status').textContent=c.length+' người cùng số, quay phụ:';
  const win=rand(c.length);for(let s=0;s<22+win;s++){$('sub').textContent=c[i%c.length][1];i++;await sleep(delay);if(s>14)delay+=35}
  $('sub').textContent=c[win][1];return c[win]}
-async function spin(){const c=current();if(!c)return;$('spin').disabled=true;$('winner').innerHTML='';$('sub').textContent='';
+let busy=false;const spin=async()=>{if(busy)return;busy=true;try{await spinOnce()}finally{busy=false}};
+async function spinOnce(){const c=current();if(!c)return;$('spin').disabled=true;$('winner').innerHTML='';$('sub').textContent='';
  const taken=new Set(wins.map(w=>w.num+'|'+w.name));let tries=0;
  for(;;){const num=String(rand(1000)).padStart(3,'0');$('status').textContent='Đang quay...';await roll(num,tries>2);tries++;
   const cands=good.filter(r=>r[0]===num&&!taken.has(r[0]+'|'+r[1]));
@@ -142,4 +146,16 @@ function confetti(){const cv=$('fx'),x=cv.getContext('2d');cv.width=innerWidth;c
  let f=0;(function step(){x.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.vx*=.99;p.a+=.2;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);x.restore()});
  if(++f<150)requestAnimationFrame(step);else x.clearRect(0,0,cv.width,cv.height)})()}
 show();
+// Auto draw at a set time (Vietnam time), only on the host page (?quay). Viewers only see the countdown.
+const q=new URLSearchParams(location.search),HOST=q.has('quay'),AT_TXT=q.get('at')||'19:00';
+const AT=(()=>{const [h,m]=AT_TXT.split(':').map(Number);return new Date(Date.parse('2026-11-29T00:00:00+07:00')+((h||0)*60+(m||0))*60000)})();
+if(!HOST)document.body.classList.add('viewer');
+const pad=(n)=>String(n).padStart(2,'0');let auto=false;
+function tick(){const ms=AT-Date.now();
+ if(!current()){$('count').textContent='';return}
+ if(ms>0){const t=Math.ceil(ms/1000);$('count').textContent=pad(t/3600|0)+':'+pad(t/60%60|0)+':'+pad(t%60);if(!busy)$('status').textContent='Tự động quay lúc '+AT_TXT+' hôm nay';return}
+ $('count').textContent='';
+ if(!HOST){if(!busy)$('status').textContent='Đang quay trực tiếp trên livestream.';return}
+ if(!auto){auto=true;(async()=>{while(current()){await spin();if(current())await sleep(5000)}})()}}
+setInterval(tick,500);tick();
 </script></body></html>
