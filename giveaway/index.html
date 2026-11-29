@@ -54,8 +54,9 @@ button{padding:12px 22px;border:0;border-radius:12px;background:#b8507a;color:#f
 .reels{display:flex;justify-content:center;gap:14px;margin:12px 0}
 .reels span{width:110px;height:140px;display:grid;place-items:center;background:#140c2699;border:1px solid #ffffff40;box-shadow:inset 0 2px 10px #0008,inset 0 1px 0 #ffffff30;border-radius:16px;font:400 96px/1 Anton,Impact,sans-serif;color:var(--fg);transition:color .2s,border-color .2s}
 .reels span.stop{color:var(--orange);border-color:#e0a35c80}
+.claim{display:block;margin:10px 0 0;font-size:16px;font-weight:600;color:var(--fg)}.claim a{color:var(--orange)}
 #count{font:400 72px/1 Anton,Impact,sans-serif;color:var(--fg);letter-spacing:.04em;margin:4px 0 2px}#count:empty{display:none}
-.viewer #spin,.viewer #reset{display:none}
+#proof{margin-top:12px;font-size:13px;color:var(--mute);text-align:left;line-height:1.5}#proof a{color:var(--teal)}#proof code{font-size:12px;word-break:break-all;color:var(--fg)}
 #status{min-height:28px;color:var(--mute);font-weight:600;font-size:18px}
 #winner{min-height:0;margin:10px 0}
 #winner .w{display:inline-block;padding:14px 22px;border-radius:16px;border:1px solid #e0a35c80;background:#e0a35c14;animation:pop .5s ease-out}
@@ -78,8 +79,8 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:40px}
 <section class="box stage"><div id="prizeNow"></div>
 <div id="count"></div>
 <div class="reels"><span>0</span><span>0</span><span>0</span></div>
-<div id="status">Bấm Quay để bắt đầu.</div><div id="sub"></div><div id="winner"></div>
-<button id="spin">Quay</button><div id="log"></div><button class="reset" id="reset">Làm lại từ đầu</button></section>
+<div id="status"></div><div id="sub"></div><div id="winner"></div>
+<p class="claim">Người trúng nhắn <a href="https://m.me/tranvannito" target="_blank" rel="noopener">m.me/tranvannito</a> để nhận giải.</p><div id="log"></div><div id="proof"></div></section>
 <aside class="side" id="side"></aside></div>
 <canvas id="fx"></canvas>
 <div class="below">
@@ -111,51 +112,61 @@ $('f').onsubmit=(e)=>{e.preventDefault();const n=$('n').value.replace(/\D/g,'').
  v.textContent=ok.length===1?'Số '+n+': '+ok[0][1]+' trúng!':ok.length>1?'Số '+n+': '+ok.length+' người hợp lệ, quay phụ giữa họ':all.length?'Số '+n+': không ai hợp lệ, quay tiếp':'Số '+n+': không ai chọn, quay tiếp';
  $('out').innerHTML=all.map(item).join('')};
 
-// Draw: giải ba x10, nhì x3, nhất x1 (rules order). Fair: crypto random, rejection sampling.
+// Draw: giải ba x10, nhì x3, nhất x1 (rules order).
+// Fair and checkable: the only random input is the public drand beacon round published at 19:00,
+// which nobody knows in advance. Same list + same beacon = same result in every browser.
 const PRIZES=[['Giải ba',10],['Giải nhì',3],['Giải nhất',1]],INFO={'Giải nhất':['first','<span class="money">700.000đ</span> + PRO trọn đời iPhone và Android <span class="old">Acc share GTA VI Deluxe</span>'],'Giải nhì':['second','PRO trọn đời cả iPhone và Android'],'Giải ba':['third','PRO trọn đời iPhone hoặc Android']},KEY='gw-gta6-draw';
 const rand=(n)=>{const a=new Uint32Array(1),lim=Math.floor(2**32/n)*n;do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n};
-const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
-let wins=[],logs=[],fresh=null;try{const s=JSON.parse(localStorage.getItem(KEY));if(s){wins=s.wins;logs=s.logs}}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({wins,logs}))}catch{}};
-const current=()=>{let i=0;for(const[k,n]of PRIZES){const c=wins.filter(w=>w.p===k).length;if(c<n)return[k,c+1,n];i++}return null};
+const AT=Date.parse('2026-11-29T19:00:00+07:00'),GEN=1595431050,PER=30;
+const ROUND=Math.ceil((AT/1000-GEN)/PER)+1,ROUND_AT=(GEN+(ROUND-1)*PER)*1000;
+const BEACONS=['https://api.drand.sh/public/','https://drand.cloudflare.com/public/'];
+const sleep=(ms)=>new Promise(r=>setTimeout(r,ms)),pad=(n)=>String(n).padStart(2,'0');
+const sha=async(t)=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)));
+const hex=(b)=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+let wins=[],logs=[],fresh=null,busy=false;
+const current=()=>{for(const[k,n]of PRIZES){const c=wins.filter(w=>w.p===k).length;if(c<n)return[k,c+1,n]}return null};
 const reels=[...document.querySelectorAll('.reels span')];
-const show=()=>{const c=current();$('prizeNow').textContent=c?c[0]+' · lượt '+c[1]+'/'+c[2]:'Đã quay xong 14 giải';$('spin').disabled=!c;
+const show=()=>{const c=current();$('prizeNow').textContent=c?c[0]+' · lượt '+c[1]+'/'+c[2]:'Đã quay xong 14 giải';
  $('log').innerHTML=logs.slice().reverse().map(esc).join('<br>');
  $('side').innerHTML=PRIZES.slice().reverse().map(([k,n])=>{const w=wins.filter(x=>x.p===k),[cls,g]=INFO[k];
   return '<div class="prize '+cls+(c&&c[0]===k?' now':'')+'"><div class="h"><span class="t">'+k+'</span><span class="n">'+w.length+'/'+n+' người</span></div><div class="g">'+g+'</div><ol class="slots">'+
   Array.from({length:n},(_,i)=>w[i]?'<li'+(w[i]===fresh?' class="fresh"':'')+'><span>'+w[i].num+'</span>'+fb(w[i].name,w[i].fb)+'</li>':'<li class="e">'+(i+1)+'. —</li>').join('')+'</ol></div>'}).join('')};
-async function roll(num,fast){const d=num.split(''),t=fast?[350,550,750]:[1100,1600,2100];reels.forEach(r=>r.className='');
- const iv=setInterval(()=>reels.forEach(r=>{if(!r.className)r.textContent=rand(10)}),55);
+// Numbers from SHA-256(randomness + ":" + counter), 4 bytes each, rejection sampling (no bias).
+function stream(seed){let ctr=0,buf=[];const next=async()=>{if(!buf.length){const h=await sha(seed+':'+ctr++);for(let i=0;i<32;i+=4)buf.push(((h[i]<<24)|(h[i+1]<<16)|(h[i+2]<<8)|h[i+3])>>>0)}return buf.shift()};
+ return async(n)=>{const lim=Math.floor(2**32/n)*n;for(;;){const v=await next();if(v<lim)return v%n}}}
+async function plan(seed){const r=stream(seed),taken=new Set(),steps=[];
+ for(const[k,n]of PRIZES)for(let i=0;i<n;i++){const misses=[];for(;;){const num=pad3(await r(1000));const c=good.filter(x=>x[0]===num&&!taken.has(x));
+  if(!c.length){misses.push(num);continue}const w=c.length>1?c[await r(c.length)]:c[0];taken.add(w);steps.push({p:k,num,misses,cands:c,w});break}}
+ return steps}
+const pad3=(n)=>String(n).padStart(3,'0');
+async function roll(num,fast){const d=num.split(''),t=fast?[300,450,600]:[1100,1600,2100];reels.forEach(r=>r.className='');
+ const iv=setInterval(()=>reels.forEach(r=>{if(!r.className)r.textContent=Math.random()*10|0}),55);
  await Promise.all(reels.map((r,i)=>sleep(t[i]).then(()=>{r.textContent=d[i];r.className='stop'})));clearInterval(iv)}
-async function pickAmong(c){let i=0,delay=60;$('status').textContent=c.length+' người cùng số, quay phụ:';
- const win=rand(c.length);for(let s=0;s<22+win;s++){$('sub').textContent=c[i%c.length][1];i++;await sleep(delay);if(s>14)delay+=35}
- $('sub').textContent=c[win][1];return c[win]}
-let busy=false;const spin=async()=>{if(busy)return;busy=true;try{await spinOnce()}finally{busy=false}};
-async function spinOnce(){const c=current();if(!c)return;$('spin').disabled=true;$('winner').innerHTML='';$('sub').textContent='';
- const taken=new Set(wins.map(w=>w.num+'|'+w.name));let tries=0;
- for(;;){const num=String(rand(1000)).padStart(3,'0');$('status').textContent='Đang quay...';await roll(num,tries>2);tries++;
-  const cands=good.filter(r=>r[0]===num&&!taken.has(r[0]+'|'+r[1]));
-  if(!cands.length){logs.push(c[0]+': số '+num+', không ai hợp lệ, quay tiếp');save();show();$('spin').disabled=true;$('status').textContent='Số '+num+': không ai hợp lệ, quay tiếp...';await sleep(800);continue}
-  const w=cands.length>1?await pickAmong(cands):cands[0];
-  fresh={p:c[0],num,name:w[1],fb:w[4]};wins.push(fresh);logs.push(c[0]+': số '+num+' → '+w[1]+(cands.length>1?' (quay phụ giữa '+cands.length+' người)':''));save();
-  $('status').textContent=c[0]+' thuộc về';$('winner').innerHTML='<div class="w"><b>'+fb(w[1],w[4])+'</b><small>Số '+num+' · '+esc(w[2])+'</small></div>';confetti();show();return}}
-$('spin').onclick=spin;
-$('reset').onclick=()=>{if(confirm('Xóa toàn bộ kết quả đã quay trên máy này?')){wins=[];logs=[];save();$('winner').innerHTML='';$('sub').textContent='';$('status').textContent='Bấm Quay để bắt đầu.';reels.forEach(r=>{r.textContent=0;r.className=''});show()}};
-function confetti(){const cv=$('fx'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const col=['#e0a35c','#d9608f','#6cc7bf','#e9e4f2'];
+async function among(c,w){$('status').textContent=c.length+' người cùng số, quay phụ:';const win=c.indexOf(w);let delay=60;
+ for(let s=0;s<22+win;s++){$('sub').textContent=c[s%c.length][1];await sleep(delay);if(s>14)delay+=35}$('sub').textContent=w[1]}
+function record(st){fresh={p:st.p,num:st.num,name:st.w[1],fb:st.w[4]};wins.push(fresh);
+ st.misses.forEach(m=>logs.push(st.p+': số '+m+', không ai hợp lệ, quay tiếp'));
+ logs.push(st.p+': số '+st.num+' → '+st.w[1]+(st.cands.length>1?' (quay phụ giữa '+st.cands.length+' người)':''))}
+async function animate(steps){busy=true;for(const st of steps){show();$('winner').innerHTML='';$('sub').textContent='';
+  for(let i=0;i<st.misses.length;i++){$('status').textContent='Đang quay...';await roll(st.misses[i],i>1);logs.push(st.p+': số '+st.misses[i]+', không ai hợp lệ, quay tiếp');show();$('status').textContent='Số '+st.misses[i]+': không ai hợp lệ, quay tiếp...';await sleep(700)}
+  $('status').textContent='Đang quay...';await roll(st.num,st.misses.length>2);if(st.cands.length>1)await among(st.cands,st.w);
+  fresh={p:st.p,num:st.num,name:st.w[1],fb:st.w[4]};wins.push(fresh);logs.push(st.p+': số '+st.num+' → '+st.w[1]+(st.cands.length>1?' (quay phụ giữa '+st.cands.length+' người)':''));
+  $('status').textContent=st.p+' thuộc về';$('winner').innerHTML='<div class="w"><b>'+fb(st.w[1],st.w[4])+'</b><small>Số '+st.num+' · '+esc(st.w[2])+'</small><span class="claim">Nhắn <a href="https://m.me/tranvannito" target="_blank" rel="noopener">m.me/tranvannito</a> để nhận giải</span></div>';confetti();show();
+  if(current())await sleep(5000)}busy=false;$('status').textContent='Đã quay xong. Kết quả giống hệt trên mọi máy.'}
+async function beacon(round){for(const b of BEACONS){try{const r=await fetch(b+round,{cache:'no-store'});if(r.ok){const j=await r.json();if(j.randomness)return j}}catch{}}return null}
+let listCode='';
+function proof(b,round){$('proof').innerHTML='Mã danh sách '+good.length+' người: <code>'+listCode+'</code><br>Số ngẫu nhiên: lượt <a href="https://api.drand.sh/public/'+round+'" target="_blank" rel="noopener">drand #'+round+'</a> (phát lúc '+new Date((GEN+(round-1)*PER)*1000).toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+', không ai biết trước)'+(b?': <code>'+b.randomness+'</code>':'')+'<br>Cùng danh sách và cùng số này thì máy nào mở trang cũng ra đúng kết quả này.'}
+async function start(round,atMs,live){const b=await beacon(round);if(!b)return false;proof(b,round);const steps=await plan(b.randomness);
+ if(live&&Date.now()-atMs<10*60000)await animate(steps);else{steps.forEach(record);fresh=null;show();$('status').textContent='Đã quay xong lúc '+new Date(atMs).toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'})+'. Kết quả giống hệt trên mọi máy.'}return true}
+function confetti(){const cv=$('fx'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const col=['#ffc46b','#d9608f','#6cc7bf','#f4f0fa'];
  const ps=Array.from({length:160},()=>({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*16,vy:Math.random()*-14-4,r:Math.random()*6+3,c:col[Math.random()*4|0],a:Math.random()*6}));
  let f=0;(function step(){x.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.vx*=.99;p.a+=.2;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);x.restore()});
  if(++f<150)requestAnimationFrame(step);else x.clearRect(0,0,cv.width,cv.height)})()}
 show();
-// Auto draw at a set time (Vietnam time), only on the host page (?quay). Viewers only see the countdown.
-const q=new URLSearchParams(location.search),HOST=q.has('quay'),AT_TXT=q.get('at')||'19:00';
-const AT=(()=>{const [h,m]=AT_TXT.split(':').map(Number);return new Date(Date.parse('2026-11-29T00:00:00+07:00')+((h||0)*60+(m||0))*60000)})();
-if(!HOST)document.body.classList.add('viewer');
-const pad=(n)=>String(n).padStart(2,'0');let auto=false;
-function tick(){const ms=AT-Date.now();
- if(!current()){$('count').textContent='';return}
- if(ms>0){const t=Math.ceil(ms/1000);$('count').textContent=pad(t/3600|0)+':'+pad(t/60%60|0)+':'+pad(t%60);if(!busy)$('status').textContent='Tự động quay lúc '+AT_TXT+' hôm nay';return}
- $('count').textContent='';
- if(!HOST){if(!busy)$('status').textContent='Đang quay trực tiếp trên livestream.';return}
- if(!auto){auto=true;(async()=>{while(current()){await spin();if(current())await sleep(5000)}})()}}
-setInterval(tick,500);tick();
+(async()=>{listCode=hex(await sha(JSON.stringify(good.map(r=>[r[0],r[1]])))).slice(0,16);proof(null,ROUND);
+ let done=false,trying=false;
+ const tick=async()=>{if(done||trying)return;const ms=ROUND_AT-Date.now();
+  if(ms>0){const t=Math.ceil(ms/1000);$('count').textContent=pad(t/3600|0)+':'+pad(t/60%60|0)+':'+pad(t%60);$('status').textContent='Tự động quay lúc 19:00 hôm nay';return}
+  $('count').textContent='';$('status').textContent='Đang lấy số ngẫu nhiên công khai...';trying=true;done=await start(ROUND,ROUND_AT,true);trying=false};
+ setInterval(tick,500);tick()})();
 </script></body></html>
