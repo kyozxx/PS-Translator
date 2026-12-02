@@ -52,6 +52,8 @@ Tải file **Console-Translator-TV.apk** (phiên bản 3.3.9):
 https://api.kyozx.cloud/tv/latest
 ```
 
+Dùng iPhone (app iOS 2.4 trở lên): bật **Tùy chọn nhà phát triển** trên TV (Cài đặt → Hệ thống → Giới thiệu, bấm 7 lần vào Bản dựng), bật **Gỡ lỗi USB** và **Gỡ lỗi qua mạng**, rồi trong app vào **Phụ đề trên TV → Cài từ iPhone qua Wi-Fi**. TV hỏi cho phép gỡ lỗi thì tích **Luôn cho phép**. App tự cài, cấp quyền hiển thị và mở app trên TV.
+
 Cách cài dễ nhất bằng remote TV:
 
 1. Trên TV, mở Google Play, tìm và cài app **Downloader by AFTVnews**.

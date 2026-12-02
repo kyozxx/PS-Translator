@@ -658,6 +658,14 @@
             </div>
             <p class="why">Mã Downloader dùng để tải app trên TV, khác với mã ghép phụ đề 8 số. Từ bản 0.2.3, app TV tự hiện nút <strong>Cập nhật</strong> khi có bản mới.</p>
 
+            <p class="mini-title">Cách nhanh: cài từ iPhone qua Wi-Fi (từ bản iOS 2.4)</p>
+            <ol>
+                <li>Trên TV: <strong>Cài đặt → Hệ thống → Giới thiệu</strong>, bấm 7 lần vào <strong>Bản dựng (Build)</strong>. Rồi <strong>Cài đặt → Hệ thống → Tùy chọn nhà phát triển</strong>, bật <strong>Gỡ lỗi USB</strong> và <strong>Gỡ lỗi qua mạng</strong>.</li>
+                <li>TV Xiaomi nội địa: <strong>Cài đặt → 关于</strong>, bấm OK 7 lần vào <strong>产品型号</strong>. Rồi <strong>账号与安全 → ADB调试 → 允许</strong> (máy cũ nằm trong 通用设置). Dùng điều khiển, không dùng chuột.</li>
+                <li>Trên iPhone: <strong>Phụ đề trên TV</strong> → chọn Android TV → <strong>Cài từ iPhone qua Wi-Fi</strong>, chọn TV hoặc nhập IP của TV, bấm <strong>Cài lên TV</strong>.</li>
+                <li>TV hỏi cho phép gỡ lỗi: tích <strong>Luôn cho phép</strong> rồi chọn OK. App tự cài, tự cấp quyền hiển thị và mở app trên TV. Làm tiếp phần <strong>Ghép nối với iPhone</strong> ở dưới.</li>
+            </ol>
+
             <p class="mini-title">Cài app</p>
             <ol>
                 <li>Trên TV, cài <strong>Downloader by AFTVnews</strong> từ Google Play.</li>
@@ -854,7 +862,21 @@
                 <li>Tắt Chơi từ xa đang mở ở thiết bị khác (PC, điện thoại khác).</li>
                 <li>Đợi khoảng 30 giây rồi bấm <strong>Thử lại</strong>.</li>
                 <li>Vẫn lỗi thì xóa ghép nối cũ trên PS5 và ghép nối lại từ đầu.</li>
+                <li>Người chơi trên PS5 có đặt mã đăng nhập: từ bản 2.4 app hỏi mã, nhập mã bạn vẫn nhập khi chọn người chơi trên PS5. Bản cũ hơn thì tắt mã đăng nhập của người chơi đó trên PS5.</li>
             </ul>
+        </details>
+        <details>
+            <summary>Không chơi được ở xa (ngoài nhà, dùng 4G)</summary>
+            <p>App nối thẳng tới PS5 ở nhà qua Internet, nên router ở nhà phải mở cổng cho PS5. Làm một lần khi đang ở nhà (từ bản 2.4, app có trang <strong>Hướng dẫn chơi ở xa</strong> trong bảng Chơi trên điện thoại):</p>
+            <ol>
+                <li>Ghép nối người chơi khi iPhone và PS5 cùng Wi-Fi nhà. PS5 không cho ghép nối từ ngoài.</li>
+                <li>Trên PS5: <strong>Settings → System → Remote Play</strong> bật Enable Remote Play. <strong>Settings → System → Power Saving → Features Available in Rest Mode</strong> bật Stay Connected to the Internet và Enable Turning On PS5 from Network. Nên cắm dây mạng cho PS5.</li>
+                <li>Giữ IP cố định cho PS5: vào trang router (thường 192.168.1.1), mục DHCP / Address Reservation / Gán IP tĩnh, chọn PS5.</li>
+                <li>Mở cổng (Port Forwarding / NAT / Virtual Server) về IP của PS5: <strong>9295 TCP và UDP</strong>, <strong>9296 UDP</strong>, <strong>9297 UDP</strong>, <strong>9302 UDP</strong>. PS4 dùng 987 UDP thay cho 9302. Thiếu TCP hoặc UDP ở cổng 9295 là lỗi hay gặp nhất.</li>
+                <li>So địa chỉ WAN trong trang router với địa chỉ hiện ở <a href="https://www.canyouseeme.org/" target="_blank" rel="noopener noreferrer">canyouseeme.org</a> (mở khi đang dùng Wi-Fi nhà). Khác nhau, hoặc WAN bắt đầu bằng 100.64 đến 100.127 hay 10.: nhà mạng đang dùng chung IP, gọi tổng đài xin <strong>IP public</strong>. Nhà có modem nhà mạng và router riêng: mở cổng trên cả hai, hoặc chuyển modem sang Bridge.</li>
+                <li>Trong app chọn <strong>Ở xa</strong>, nhập địa chỉ ở canyouseeme.org, không nhập IP trong nhà 192.168.x.x. IP nhà hay đổi nên dùng tên miền DDNS (mục DDNS trong router, hoặc no-ip.com, duckdns.org).</li>
+                <li>Thử: ở nhà, PS5 đang bật, vào canyouseeme.org kiểm tra cổng 9295 báo Success. Rồi tắt Wi-Fi iPhone, dùng 4G, chọn Ở xa và bấm Chơi.</li>
+            </ol>
         </details>
         <details>
             <summary>Tay cầm bị ngắt khi app kết nối</summary>
