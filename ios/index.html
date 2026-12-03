@@ -867,15 +867,17 @@
         </details>
         <details>
             <summary>Không chơi được ở xa (ngoài nhà, dùng 4G)</summary>
-            <p>App nối thẳng tới PS5 ở nhà qua Internet, nên router ở nhà phải mở cổng cho PS5. Làm một lần khi đang ở nhà (từ bản 2.4, app có trang <strong>Hướng dẫn chơi ở xa</strong> trong bảng Chơi trên điện thoại):</p>
+            <p><strong>Cách dễ nhất (từ bản 2.5, PS5):</strong> ở bảng Chơi trên điện thoại chọn <strong>Ở xa, tự động</strong> rồi đăng nhập PSN. Không cần mở cổng router, không cần biết địa chỉ nhà, PS5 đang nghỉ cũng tự bật; chỉ cần làm bước 1 và 2 dưới đây. Vài mạng không nối được kiểu này, khi đó làm đủ các bước bên dưới và chọn <strong>Ở xa, tự nhập địa chỉ</strong>.</p>
+            <p>Với cách tự nhập địa chỉ, app nối thẳng tới PS5 ở nhà qua Internet, nên router ở nhà phải mở cổng cho PS5. Làm một lần khi đang ở nhà (từ bản 2.4, app có trang <strong>Hướng dẫn chơi ở xa</strong> trong bảng Chơi trên điện thoại):</p>
             <ol>
                 <li>Ghép nối người chơi khi iPhone và PS5 cùng Wi-Fi nhà. PS5 không cho ghép nối từ ngoài.</li>
                 <li>Trên PS5: <strong>Settings → System → Remote Play</strong> bật Enable Remote Play. <strong>Settings → System → Power Saving → Features Available in Rest Mode</strong> bật Stay Connected to the Internet và Enable Turning On PS5 from Network. Nên cắm dây mạng cho PS5.</li>
                 <li>Giữ IP cố định cho PS5: vào trang router (thường 192.168.1.1), mục DHCP / Address Reservation / Gán IP tĩnh, chọn PS5.</li>
-                <li>Mở cổng (Port Forwarding / NAT / Virtual Server) về IP của PS5: <strong>9295 TCP và UDP</strong>, <strong>9296 UDP</strong>, <strong>9297 UDP</strong>, <strong>9302 UDP</strong>. PS4 dùng 987 UDP thay cho 9302. Thiếu TCP hoặc UDP ở cổng 9295 là lỗi hay gặp nhất.</li>
-                <li>So địa chỉ WAN trong trang router với địa chỉ hiện ở <a href="https://www.canyouseeme.org/" target="_blank" rel="noopener noreferrer">canyouseeme.org</a> (mở khi đang dùng Wi-Fi nhà). Khác nhau, hoặc WAN bắt đầu bằng 100.64 đến 100.127 hay 10.: nhà mạng đang dùng chung IP, gọi tổng đài xin <strong>IP public</strong>. Nhà có modem nhà mạng và router riêng: mở cổng trên cả hai, hoặc chuyển modem sang Bridge.</li>
-                <li>Trong app chọn <strong>Ở xa</strong>, nhập địa chỉ ở canyouseeme.org, không nhập IP trong nhà 192.168.x.x. IP nhà hay đổi nên dùng tên miền DDNS (mục DDNS trong router, hoặc no-ip.com, duckdns.org).</li>
-                <li>Thử: ở nhà, PS5 đang bật, vào canyouseeme.org kiểm tra cổng 9295 báo Success. Rồi tắt Wi-Fi iPhone, dùng 4G, chọn Ở xa và bấm Chơi.</li>
+                <li>Mở cổng (Port Forwarding / NAT / Virtual Server) về IP của PS5: <strong>9295 TCP và UDP</strong>, <strong>9296 UDP</strong>, <strong>9297 UDP</strong>, <strong>9302 UDP</strong>. PS4 dùng 987 UDP thay cho 9302. Thiếu TCP hoặc UDP ở cổng 9295 là lỗi hay gặp nhất. Từ bản 2.5, trang Hướng dẫn chơi ở xa trong app có nút <strong>Tự mở cổng</strong>: bấm khi iPhone đang dùng Wi-Fi nhà, router phải bật UPnP.</li>
+                <li>Kiểm tra kiểu NAT trên PS5: <strong>Settings → Network → Connection Status → Test Internet Connection</strong>, xem dòng NAT Type. Type 1 hoặc Type 2 là tốt. Type 3 hoặc Failed dù đã mở cổng thì thường là nhà mạng đang dùng chung IP: gọi tổng đài xin <strong>IP public</strong>.</li>
+                <li>Kiểm tra thêm: so địa chỉ WAN trong trang router với địa chỉ hiện ở <a href="https://www.canyouseeme.org/" target="_blank" rel="noopener noreferrer">canyouseeme.org</a> (mở khi đang dùng Wi-Fi nhà). Khác nhau, hoặc WAN bắt đầu bằng 100.64 đến 100.127 hay 10.: nhà mạng đang dùng chung IP, gọi tổng đài xin <strong>IP public</strong>. Nhà có modem nhà mạng và router riêng: mở cổng trên cả hai, hoặc chuyển modem sang Bridge.</li>
+                <li>Trong app chọn <strong>Ở xa, tự nhập địa chỉ</strong>, nhập địa chỉ ở canyouseeme.org, không nhập IP trong nhà 192.168.x.x. IP nhà hay đổi nên dùng tên miền DDNS (mục DDNS trong router, hoặc no-ip.com, duckdns.org).</li>
+                <li>Thử: ở nhà, PS5 đang bật, vào canyouseeme.org kiểm tra cổng 9295 báo Success. Rồi tắt Wi-Fi iPhone, dùng 4G, chọn Ở xa, tự nhập địa chỉ và bấm Chơi.</li>
             </ol>
         </details>
         <details>
