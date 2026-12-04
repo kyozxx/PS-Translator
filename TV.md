@@ -46,7 +46,7 @@ Xem đời TV Samsung: trên TV vào **Cài đặt → Hỗ trợ → Giới thi
 
 > **TV Xiaomi / Redmi mua từ Trung Quốc (hàng nội địa, giao diện tiếng Trung PatchWall)?** Dùng bản riêng ở mục [TV Xiaomi nội địa](#tv-xiaomi-nội-địa-trung). Bản thường bị TV này tự tắt.
 
-Tải file **Console-Translator-TV.apk** (phiên bản 3.3.9):
+Tải file **Console-Translator-TV.apk** (phiên bản 3.3.13):
 
 ```
 https://api.kyozx.cloud/tv/latest
