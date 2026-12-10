@@ -1,0 +1,47 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Máy hắc ám · Console Translator: Dịch game</title><meta name="description" content="Cài app Console Translator lên máy hắc ám để iPhone lấy hình và đưa phụ đề tiếng Việt lên màn game, không cần Remote Play."><link rel="icon" href="assets/favicon-32.png"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="layout.css"><script defer src="https://cloud.umami.is/script.js" data-website-id="ccb88e14-6aef-4c22-a2d0-f24a6f4bc694"></script>
+</head><body><main class="doc-shell"><header class="doc-header"><a href="index.html">‹ Console Translator: Dịch game · Trang chủ</a></header><article class="doc-body"><h1 id="may-hac-am">Máy hắc ám – Cài app lên máy</h1>
+<p>Với máy hắc ám, app Console Translator chạy ngay trên máy: iPhone lấy hình game thẳng từ máy qua Wi-Fi, dịch, rồi gửi phụ đề tiếng Việt ngược lại để máy vẽ đè lên game. Không cần Remote Play, không cần ghép nối người chơi.</p>
+<blockquote>
+<p><strong>Phải cài app lên máy trước.</strong> Chưa cài thì iPhone không thấy máy và không quét được mã QR. Mỗi lần khởi động lại máy, bạn phải chạy lại app trên máy (bước 2).</p>
+</blockquote>
+<h2 id="can-co">Cần có</h2>
+<ul>
+<li>Máy hắc ám đang chạy <strong>elfldr</strong> và <strong>kstuff</strong> (làm theo hướng dẫn của nhóm làm hắc ám cho đời máy và phiên bản phần mềm của bạn).</li>
+<li>Máy tính Windows cài <a href="https://api.kyozx.cloud/pc/latest">Console Translator PC</a> (bản có mục <strong>PS5</strong>), hoặc một công cụ gửi payload bất kỳ.</li>
+<li>Máy, máy tính và iPhone dùng chung một mạng Wi-Fi nhà.</li>
+<li>Gói PRO trên iPhone (giống phụ đề trên TV).</li>
+</ul>
+<h2 id="buoc-1">Bước 1. Xem địa chỉ IP của máy</h2>
+<p>Trên máy: <strong>Cài đặt › Mạng › Xem trạng thái kết nối</strong>, ghi lại <strong>Địa chỉ IP</strong> (ví dụ <code>192.168.1.20</code>).</p>
+<h2 id="buoc-2">Bước 2. Cài app lên máy</h2>
+<ol>
+<li>Mở Console Translator PC, vào mục <strong>PS5</strong>.</li>
+<li>Nhập địa chỉ IP của máy, bấm <strong>Gửi Payload</strong>. App gửi file <code>psvh_ct_overlay.elf</code> qua cổng <code>9021</code> của elfldr.</li>
+<li>Màn hình máy hiện thông báo app đã chạy. Trên máy có thêm biểu tượng của app ở mục Đa phương tiện.</li>
+</ol>
+<p>Dùng công cụ gửi payload khác: gửi file <code>psvh_ct_overlay.elf</code> tới <code>IP-của-máy:9021</code>.</p>
+<h2 id="buoc-3">Bước 3. Hiện mã QR trên màn hình</h2>
+<p>App trên máy mới chạy thì <strong>ẩn mã QR</strong>. Bật mã QR theo một trong hai cách:</p>
+<ul>
+<li>Trên Console Translator PC, bấm <strong>Kết nối iPhone (QR)</strong>.</li>
+<li>Hoặc mở trình duyệt (trên máy tính hay iPhone) vào <code>http://IP-của-máy:8486</code>, bấm hiện mã QR.</li>
+</ul>
+<p>Góc phải màn hình hiện thẻ <strong>Kết nối Console Translator (iPhone)</strong> có mã QR và mã 8 số.</p>
+<h2 id="buoc-4">Bước 4. Nối iPhone</h2>
+<ol>
+<li>Mở Console Translator trên iPhone, bấm <strong>Bắt đầu</strong>, vào màn <strong>Kết nối</strong>.</li>
+<li>Bấm ô <strong>Máy và người chơi</strong>, chọn <strong>Thêm máy hắc ám: quét mã QR</strong>, hướng camera vào mã QR trên màn hình.</li>
+<li>Nối xong, thẻ QR trên màn hình tự ẩn. Bấm <strong>Bắt đầu dịch</strong>: phụ đề tiếng Việt hiện đè lên game.</li>
+</ol>
+<p>Lần sau chỉ cần chạy lại app trên máy (bước 2), iPhone tự nhận lại máy, không phải quét QR nữa.</p>
+<h2 id="doi-ip">Máy đổi địa chỉ IP</h2>
+<p>Router có thể cấp địa chỉ mới cho máy. Trên iPhone, vào <strong>Máy và người chơi</strong>, bấm nút <strong>⋯</strong> cạnh máy hắc ám, chọn <strong>Đổi địa chỉ IP</strong> và nhập địa chỉ mới. Không cần quét lại mã QR. Máy không dùng nữa thì chọn <strong>Xóa máy này</strong>.</p>
+<h2 id="loi">Lỗi thường gặp</h2>
+<ul>
+<li><strong>iPhone báo không nối được:</strong> app trên máy chưa chạy (máy vừa khởi động lại), hoặc iPhone và máy không cùng mạng Wi-Fi. Chạy lại bước 2.</li>
+<li><strong>Không thấy mã QR:</strong> app trên máy mới chạy thì ẩn QR, làm bước 3.</li>
+<li><strong>Báo sai mã:</strong> mã 8 số đổi sau 10 phút và sau mỗi lần dùng. Quét lại mã đang hiện trên màn hình.</li>
+<li><strong>Có hình nhưng không thấy phụ đề:</strong> kiểm tra iPhone đang ở màn dịch và đã bật dịch.</li>
+</ul>
+<p>Cần giúp thêm: nhắn Telegram <a href="https://t.me/pstranslator">https://t.me/pstranslator</a>.</p>
+</article></main></body></html>
