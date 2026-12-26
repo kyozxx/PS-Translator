@@ -1,6 +1,6 @@
 # Chính sách riêng tư — Console Translator (iPhone, iPad)
 
-Cập nhật: 05/12/2026
+Cập nhật: 27/12/2026
 
 Console Translator không có tài khoản người dùng riêng, không có quảng cáo, không dùng công cụ theo dõi hay phân tích hành vi. Nhà phát triển chỉ dùng máy chủ (Cloudflare) cho các tính năng nêu bên dưới và không thu thập dữ liệu cá nhân của bạn.
 
@@ -17,7 +17,7 @@ Console Translator không có tài khoản người dùng riêng, không có qu�
 
 - **Dịch AI (AI Tự động)**: câu phụ đề cần dịch, vài câu trước đó và tên game được gửi tới máy chủ dịch của nhà phát triển rồi tới nhà cung cấp AI để dịch. Để dịch nhanh và nhất quán, máy chủ giữ lại câu thoại của game kèm bản dịch theo từng game, không kèm thông tin nào về bạn hay thiết bị của bạn. Để tính lượt, app gửi mã giao dịch của gói Premium hoặc gói dùng thử miễn phí (máy chủ kiểm tra với Apple).
 - **Dịch bằng Google Gemini hoặc OpenAI** (dùng khoá API của chính bạn): nội dung câu cần dịch được gửi thẳng tới nhà cung cấp đó và tuân theo chính sách riêng tư của họ.
-- **Việt hóa (câu dịch sẵn của game)**: app tải gói câu từ máy chủ của nhà phát triển. Để mở gói, app gửi mã thiết bị một lần dùng của Apple DeviceCheck.
+- **Việt hóa (câu dịch sẵn của game)**: app tải gói câu từ máy chủ của nhà phát triển. Để mở gói, app gửi mã thiết bị một lần dùng của Apple DeviceCheck và, từ bản 4.0, mã giao dịch của gói Premium hoặc gói dùng thử nếu bạn có (máy chủ kiểm tra với Apple).
 - **Bảng xếp hạng**: app tạo một mã ngẫu nhiên riêng cho bảng (không phải mã của thiết bị) và gửi tới máy chủ của nhà phát triển tên bạn tự đặt, số phút chơi, số câu đã dịch (tổng và của tháng), các thành tựu đã đạt, avatar đã chọn và việc bạn có gói Premium năm. Tên, cấp, điểm, giờ chơi, số câu, thành tựu, avatar và danh hiệu tháng hiện cho người chơi khác xem. Lần đầu tham gia, app gửi mã thiết bị một lần dùng của Apple DeviceCheck để chống tạo người chơi giả. Khi bạn báo cáo một tên, máy chủ ghi lại mã bảng của bạn và tên bị báo cáo để gỡ tên vi phạm. Bấm **Rời bảng xếp hạng** (trong bảng đặt tên) để xoá tên, hạng, danh hiệu và các báo cáo của bạn khỏi máy chủ; số liệu trên máy vẫn giữ.
 - **PSN Account ID**: app không đăng nhập Sony. Bạn tự tra Account ID trên một trang bên ngoài rồi dán vào app.
 - **Chơi từ xa máy PlayStation**: app kết nối trực tiếp tới máy của bạn trong mạng nội bộ.
@@ -46,7 +46,7 @@ Kênh Telegram: https://t.me/pstranslator — hoặc tạo mục [Issues](https:
 
 # Privacy Policy — Console Translator (iPhone, iPad) (English)
 
-Last updated: December 5, 2026
+Last updated: December 27, 2026
 
 Console Translator has no user accounts of its own, no ads, and no tracking or analytics. The developer uses servers (Cloudflare) only for the features listed below and does not collect your personal data.
 
@@ -63,7 +63,7 @@ Console Translator has no user accounts of its own, no ads, and no tracking or a
 
 - **AI translation (AI Tự động)**: the subtitle line, a few previous lines and the game's name are sent to the developer's translation server and on to an AI provider to be translated. To translate quickly and consistently, the server keeps game lines with their translations per game, without anything about you or your device. To count lines, the app sends the transaction ID of your Premium subscription or free trial (checked with Apple).
 - **Translation with Google Gemini or OpenAI** (with your own API key): the text to translate is sent directly to that provider and handled under its privacy policy.
-- **Việt hóa (a game's ready-made translations)**: downloaded from the developer's server; to unlock it, the app sends a one-time Apple DeviceCheck token.
+- **Việt hóa (a game's ready-made translations)**: downloaded from the developer's server; to unlock it, the app sends a one-time Apple DeviceCheck token and, from version 4.0, the transaction ID of your Premium subscription or free trial if you have one (checked with Apple).
 - **Leaderboard**: the app makes a random ID for the board (not a device identifier) and sends the developer's server the name you choose, your minutes played, your lines translated (in total and this month), the achievements you reached, the avatar you picked and whether you have the yearly Premium plan. Your name, level, points, play time, lines, achievements, avatar and monthly titles are shown to other players. The first time you join, the app sends a one-time Apple DeviceCheck token to keep fake players out. When you report a name, the server keeps your board ID and the reported name to take offending names down. Tap **Rời bảng xếp hạng** (Leave the leaderboard, in the name sheet) to delete your name, rank, titles and reports from the server; the numbers on your device stay.
 - **PSN Account ID**: the app does not sign in to Sony. You look up your Account ID on an outside page and paste it into the app.
 - **PlayStation Remote Play**: the app connects directly to your console on your local network.
