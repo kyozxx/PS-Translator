@@ -17,22 +17,21 @@
 <p align="center">
   <img src="screenshots/app/d01-home-paired.jpg" width="200" alt="Màn chính">
   <img src="screenshots/app/d04-scan-area.jpg" width="200" alt="Chỉnh khung phụ đề">
-  <img src="screenshots/app/d07-live.jpg" width="200" alt="Màn dịch">
+  <img src="screenshots/app/man-dich-4.0.jpg" width="200" alt="Màn dịch">
 </p>
 
 ## Làm được gì
 
 - **Dịch thoại tự động**: kết nối thẳng tới máy chơi game qua Wi-Fi nhà, đọc phụ đề tiếng Anh, hiện và đọc to bản dịch tiếng Việt.
-- **Chọn vùng dịch**: kéo khung tới nhiệm vụ, thư, mô tả vật phẩm, bảng lựa chọn hội thoại.
-- **Dịch menu**: mở menu kỹ năng, túi đồ, bản đồ là app tự dịch các đoạn mô tả.
+- **Dịch menu**: một nút cho mọi game. Mở menu, kỹ năng, túi đồ, nhiệm vụ là app tự dịch, chữ Việt đứng đúng chỗ chữ gốc. Chọn được loại chữ muốn dịch.
+- **Việt hóa GTA 6**: lời thoại, tin nhắn, menu và nút bấm có sẵn bản tiếng Việt.
 - **Phụ đề trên TV**: bản dịch hiện ngay trên TV, đè lên hình game, giọng đọc ra loa TV. Android TV, TV LG (cài app ngay trên iPhone), TV Samsung từ 2017.
 - **Chơi trên điện thoại**: xem và điều khiển máy chơi game ngay trên iPhone, kèm phụ đề dịch.
 - **Dịch video trên web**: YouTube và trang video khác, miễn phí.
-- **Nhiều bộ dịch và giọng đọc**: Dịch thuật Apple (miễn phí, không cần mạng), Dịch AI, Apple Intelligence, Gemini; giọng cơ bản hoặc giọng AI.
+- **Nhiều bộ dịch và giọng đọc**: Dịch thuật Apple (miễn phí, không cần mạng), Dịch AI, Apple Intelligence, Gemini; giọng cơ bản hoặc hơn 20 giọng AI, nghe thử trước khi chọn.
 
 <p align="center">
   <img src="screenshots/app/gif-keo-khung-thoai.gif" width="320" alt="Kéo khung Thoại tới dòng phụ đề">
-  <img src="screenshots/app/gif-chon-vung-dich.gif" width="320" alt="Chọn vùng dịch nhiệm vụ">
 </p>
 
 ## Cài app
@@ -42,12 +41,13 @@ Cần iPhone hoặc iPad chạy **iOS 18 trở lên**.
 1. Mở [**Console Translator: Dịch game trên App Store**](https://apps.apple.com/vn/app/id6817313561).
 2. Bấm **Nhận** để cài.
 
-| | Bản Free | Bản Premium |
-|---|---|---|
-| Dịch thoại, Chọn vùng dịch, Dịch menu | ✓ | ✓ |
-| Phụ đề trên TV, giọng đọc ra loa TV | | ✓ |
-| Dịch AI, 4 giọng AI | | ✓ |
-| Chơi trên điện thoại | | ✓ |
+| | Chưa mua gói | PRO (mua 1 lần) | Premium (theo tuần, tháng, năm) |
+|---|---|---|---|
+| Dịch thoại, Dịch menu, Dịch hết chữ | ✓ | ✓ | ✓ |
+| Hơn 20 giọng AI | Dùng thử 1 giờ | ✓ | ✓ |
+| Chơi trên điện thoại | | ✓ | ✓ |
+| Phụ đề trên TV, giọng đọc ra loa TV | | ✓ | |
+| Dịch AI, kho game Việt hóa | | | ✓ |
 
 <details>
 <summary>Cài file IPA bằng máy tính (Sideloadly, AltStore)</summary>

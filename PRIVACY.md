@@ -1,12 +1,13 @@
 # Chính sách riêng tư — Console Translator (iPhone, iPad)
 
-Cập nhật: 27/12/2026
+Cập nhật: 28/12/2026
 
 Console Translator không có tài khoản người dùng riêng, không có quảng cáo, không dùng công cụ theo dõi hay phân tích hành vi. Nhà phát triển chỉ dùng máy chủ (Cloudflare) cho các tính năng nêu bên dưới và không thu thập dữ liệu cá nhân của bạn.
 
 ## Dữ liệu được xử lý ngay trên máy
 
 - **Hình ảnh game và video**: app đọc chữ phụ đề bằng công nghệ nhận dạng chữ của Apple, chạy ngay trên máy. Hình ảnh không được lưu lại và không được gửi đi đâu.
+- **Camera**: app chỉ mở camera khi bạn bấm nút quét mã QR hoặc, từ bản 4.1, nút **Tự khớp bằng camera** trong Khớp màu với TV. Hình được xem ngay trên máy rồi bỏ, không lưu và không gửi đi đâu; app chỉ giữ trên máy các màu đã chỉnh cho TV đó và dùng chúng khi gửi chữ sang TV của bạn.
 - **Giọng đọc**: giọng Apple và các giọng AI đều tạo âm thanh ngay trên máy.
 - **Dịch bằng Apple Intelligence**: chạy ngay trên máy.
 - **Cài đặt, hồ sơ game, bộ nhớ các câu đã dịch, nhật ký lỗi**: chỉ lưu trên máy của bạn và bị xoá khi bạn xoá app.
@@ -46,13 +47,14 @@ Kênh Telegram: https://t.me/pstranslator — hoặc tạo mục [Issues](https:
 
 # Privacy Policy — Console Translator (iPhone, iPad) (English)
 
-Last updated: December 27, 2026
+Last updated: December 28, 2026
 
 Console Translator has no user accounts of its own, no ads, and no tracking or analytics. The developer uses servers (Cloudflare) only for the features listed below and does not collect your personal data.
 
 ## Processed on your device
 
 - **Game and video frames**: subtitles are read with Apple's on-device text recognition. Frames are not stored or sent anywhere.
+- **Camera**: the app opens the camera only when you tap a QR scan button or, from version 4.1, **Tự khớp bằng camera** (match by camera) under Khớp màu với TV (match the TV's colors). Pictures are looked at on the device and dropped, never stored or sent; the app only keeps the adjusted colors for that TV on the device and uses them for the text it sends to your TV.
 - **Voices**: Apple voices and the AI voices are generated on the device.
 - **Translation with Apple Intelligence**: runs on the device.
 - **Settings, game profiles, the translation cache and the error log**: stored only on your device and removed when you delete the app.

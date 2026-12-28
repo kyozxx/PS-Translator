@@ -36,7 +36,7 @@ Xem đời TV Samsung: trên TV vào **Cài đặt → Hỗ trợ → Giới thi
 - Một TV nằm trong bảng tương thích ở trên.
 - TV và iPhone dùng chung một mạng Wi-Fi.
 - App Console Translator trên iPhone có gói PRO.
-- Trên iPhone, chọn đúng loại TV trong màn **Phụ đề trên TV → Loại TV**.
+- Trên iPhone, bấm **Phụ đề TV** rồi chọn đúng hãng TV.
 
 ---
 
@@ -52,7 +52,7 @@ Tải file **Console-Translator-TV.apk** (phiên bản 4.0.1):
 https://api.kyozx.cloud/tv/latest
 ```
 
-Dùng iPhone (app iOS 2.4 trở lên): bật **Tùy chọn nhà phát triển** trên TV (Cài đặt → Hệ thống → Giới thiệu, bấm 7 lần vào Bản dựng), bật **Gỡ lỗi USB** và **Gỡ lỗi qua mạng**, rồi trong app vào **Phụ đề trên TV → Cài từ iPhone qua Wi-Fi**. TV hỏi cho phép gỡ lỗi thì tích **Luôn cho phép**. App tự cài, cấp quyền hiển thị và mở app trên TV.
+Dùng iPhone (app iOS 2.4 trở lên): bật **Tùy chọn nhà phát triển** trên TV (Cài đặt → Hệ thống → Giới thiệu, bấm 7 lần vào Bản dựng), bật **Gỡ lỗi USB** và **Gỡ lỗi qua mạng**, rồi trong app bấm **Phụ đề TV → Google TV → Tiếp tục → Cài từ iPhone qua Wi-Fi**. TV hỏi cho phép gỡ lỗi thì tích **Luôn cho phép**. App tự cài, cấp quyền hiển thị và mở app trên TV.
 
 Cách cài dễ nhất bằng remote TV:
 
@@ -138,21 +138,33 @@ adb shell appops set com.kyozx.consoletranslator.tv.mi SYSTEM_ALERT_WINDOW allow
 
 Từ bản 0.2.0, giọng đọc tiếng Việt có thể phát ra loa TV cùng tiếng game, điện thoại im lặng.
 
-1. Trên iPhone, mở **Phụ đề trên TV → Giọng đọc trên TV**, bật **Phát giọng đọc ra loa TV** và chỉnh âm lượng.
-2. Hoặc bấm **nút loa** trên thanh công cụ màn Dịch khi chơi TV, chọn **Đọc trên loa TV** (chỉ chọn được khi đang kết nối TV).
+1. Trên iPhone, bấm nút **TV** ở màn dịch để chỉnh âm lượng giọng đọc trên TV.
+2. Bấm nút **Giọng** ở thanh dưới cùng của màn dịch, chọn **Đọc trên loa TV** (chỉ chọn được khi đang kết nối TV).
 3. Không nghe thấy khi đang chơi: vào cài đặt âm thanh của TV, đổi **âm thanh số (Digital Audio Out)** sang **PCM**.
 
-### Dịch vùng trên TV
+### Dịch menu và phụ đề gốc trên TV
 
-Bản dịch của **Chọn vùng dịch** (nhiệm vụ, mô tả vật phẩm, bảng lựa chọn) hiện trên TV trong một hộp riêng, tách khỏi phụ đề thoại. Cần app TV 0.2.3 trở lên (TV LG: app 1.2.0, TV Samsung: app 1.1.0, cài bằng bộ cài mới nhất).
+Từ bản iPhone 4.0 không còn phải kéo khung cho từng chỗ. Nút **Dịch menu** trên màn dịch tự dịch menu, nhiệm vụ, vật phẩm, lựa chọn và nút bấm trong mọi game. Chữ Việt đứng đúng chỗ chữ gốc trên TV, cùng cỡ và màu chữ của game.
 
-**Dịch menu**: trên màn dịch của iPhone, bấm **Dịch menu** khi đang mở menu, kỹ năng, túi đồ hay hướng dẫn. Bản dịch từng đoạn hiện ngay tại chữ gốc trên TV: đặt bên cạnh không che chữ, hoặc đè lên chữ gốc, cỡ chữ chỉnh được. Bật **Tự động** (giữ nút) để app tự dịch khi màn hình đứng yên. Cần app TV 0.2.4 trở lên (TV LG: app 1.2.3, TV Samsung: app 1.1.4); app TV cũ vẫn chạy phụ đề bình thường, chỉ chưa hiện Dịch menu.
+1. Trên iPhone, nút **Dịch menu** có hình tia sét là đang tự dịch, từ bản 4.1 bật sẵn cho mọi người. Bấm vào nút để bật, tắt **Tự động dịch** và chọn **Dịch những gì**: Mô tả, Menu, cài đặt, Nút bấm, Nhiệm vụ, Tên kỹ năng, vật phẩm.
+2. Chỉnh phụ đề thoại: bấm nút **TV** ở thanh dưới cùng. Kéo khung ngay trên hình game để đổi chỗ, kéo chấm tròn để đổi độ rộng, chọn **Nền chữ**, **Cỡ chữ**, **Màu chữ**.
+3. **Đè lên phụ đề gốc**: chơi GTA 6 thì bật sẵn, chữ Việt nằm đúng chỗ câu tiếng Anh. Game khác thì chữ Việt đứng ngay phía trên câu tiếng Anh, muốn đè lên thì bật công tắc này.
+4. **Làm mờ phụ đề gốc**: tô lại nền phía sau để chữ tiếng Anh không lộ ra. Bật **Đè lên phụ đề gốc** thì mục này tự bật theo, muốn khác thì bật, tắt riêng.
+5. **Cách làm mờ** (từ bản 4.1, ngay dưới Làm mờ phụ đề gốc): **Ô vuông** che cả ô chữ, **Theo nét chữ** chỉ che đúng nét chữ. Theo nét chữ có trên TV LG, TV Samsung và TV qua trình duyệt. TV chưa có kiểu này thì app vẫn làm mờ cả ô.
+6. Bấm **Hiển thị thử** để xem trên TV mà không cần vào game. Nút loa bên cạnh phát thử giọng đọc ra loa TV.
 
-1. Trên iPhone, ở màn hình dịch bấm **Chọn vùng dịch**, kéo khung cam tới chỗ cần dịch rồi thả tay. Bản dịch hiện trên điện thoại và trên TV.
-2. Chọn chỗ hiện trên TV: bấm nút **khung cắt** (nút vàng) → **Hiển thị trên TV**. Kéo khung **Thoại** và khung **Dịch vùng** ngay trên hình game, kéo chấm tròn để đổi độ rộng. TV đổi theo khi bạn thả tay.
-3. Chạm vào khung nào thì chỉnh cỡ chữ, màu chữ và nền của khung đó. Khung Dịch vùng có thêm **Tự ẩn sau** (mặc định 10 giây).
-4. Bật **Đè lên chữ gốc trong game** nếu muốn bản dịch nằm đúng chỗ chữ tiếng Anh: chữ dịch bắt đầu đúng chỗ chữ gốc bắt đầu.
-5. Bấm **Hiển thị thử** để xem cả hai khung trên TV mà không cần vào game. Nút loa bên cạnh phát thử giọng đọc ra loa TV.
+#### Khớp màu với TV
+
+**Ô sau chữ trên TV tối hơn hay lệch màu so với game?** Mỗi TV hiện màu một kiểu, nên app có mục **Khớp màu với TV** (từ bản 4.1):
+
+1. Đang dịch và đã nối TV, mở menu tạm dừng hoặc bản đồ của game. Trên iPhone bấm nút **TV**, rồi bấm **Khớp màu với TV** ở đầu trang. Trong thẻ **Dịch menu** cũng có mục này.
+2. Cách nhanh: bấm **Tự khớp bằng camera**, xoay ngang điện thoại, đưa cả màn hình TV vào khung rồi giữ yên. App tự đo và tự chỉnh.
+3. Hoặc mở **Chỉnh tay**, nhìn lên TV và kéo ba thanh **Độ sáng**, **Ấm lạnh**, **Đậm nhạt** tới khi chỉ còn chữ, không còn thấy ô sau chữ.
+4. Bấm **Lưu**. App nhớ cho TV này.
+
+Hình camera chỉ dùng để so màu, app không lưu và không gửi đi đâu.
+
+**TV nào có?** TV LG và Samsung: app TV từ bản 3.3 tự tải kiểu hiện mới khi mở app, chưa thấy thì tắt app trên TV rồi mở lại, vẫn chưa có thì cập nhật app trên TV. TV qua trình duyệt: có sẵn. Google TV và Android TV: cập nhật app TV lên bản 4.0 là có đủ cả Dịch menu đúng chỗ và Làm mờ phụ đề gốc.
 
 ---
 
@@ -174,7 +186,7 @@ Làm lần lượt theo các bước sau:
 Sau khi đã hoàn tất cài đặt app lên TV theo hướng dẫn ở trên, bạn bật máy PS5 trên TV rồi mở app nhận phụ đề theo từng dòng TV:
 - **TV Samsung:** Bấm trực tiếp vào app **Console Translator TV** trên màn hình TV để mở.
 - **TV LG (webOS):**
-  - Dùng **iPhone**: Mở app qua máy tính (PC/Mac) bằng cách bấm **Mở app trên TV**.
+  - Dùng **iPhone**: app tự mở khi vào màn dịch, hoặc bấm **Kết nối TV** rồi **Mở app trên TV**.
   - Dùng **Android**: Bấm mở app ngay trong app Android (Cài đặt → Phụ đề trên TV).
 - **Android TV / Google TV:** Mở trực tiếp app **Console Translator TV** trên màn hình TV.
 
@@ -188,35 +200,28 @@ Khi app mở lên, màn hình TV sẽ hiển thị **Địa chỉ TV** và **Mã
 
 ---
 
-### Bước 2: Bấm Chơi từ xa và chọn Dịch khi chơi TV
+### Bước 2: Bấm Bắt đầu và chọn Dịch khi chơi TV
 Trên iPhone, mở app **Console Translator**:
-1. Ở màn hình chính, bấm vào nút **Chơi từ xa**:
+1. Ở màn hình chính, bấm **Bắt đầu**.
 
-<img src="assets/step1-remote-play.jpg" width="360" alt="Chơi từ xa" />
-
-2. Chọn **Dịch khi chơi TV**:
-
-<img src="assets/step2-play-on-tv.png" width="360" alt="Dịch khi chơi TV" />
+2. Chọn **Dịch khi chơi TV**.
 
 ---
 
 ### Bước 3: Bấm nút TV trên thanh công cụ
-Tại màn hình dịch, bấm vào biểu tượng **TV** 📺 trên thanh công cụ trên cùng:
+Tại màn hình dịch, bấm nút **TV** ở thanh công cụ dưới cùng:
 
-<img src="assets/step3-tv-button.jpg" width="360" alt="Nút TV" />
+<img src="screenshots/app/man-dich-4.0.jpg" width="360" alt="Nút TV ở thanh công cụ dưới cùng" />
 
 ---
 
 ### Bước 4: Nhập IP và mã 8 số để kết nối
 Ở bảng **Phụ đề trên TV** hiện ra:
-1. Nhập **Địa chỉ TV** (ví dụ: `192.168.1.40` hoặc `192.168.1.11` như đang hiện trên màn hình TV).
-2. Nhập **Mã 8 số trên TV** rồi bấm **Kết nối**:
+1. TV LG (app) và Samsung: bấm **Mở app trên TV và kết nối**.
+2. Android TV: bấm **Quét mã QR**, hoặc chọn TV (nhập **Địa chỉ TV** đang hiện trên TV, ví dụ `192.168.1.11`) rồi bấm **Kết nối**.
+3. TV LG: để TV ở cổng HDMI của máy chơi game trước khi mở app phụ đề. TV Samsung: chọn cổng HDMI ngay trong app trên TV. Android TV: kết nối xong mới chuyển sang cổng HDMI.
 
-<img src="assets/step4-tv-connect.jpg" width="360" alt="Nhập mã TV và kết nối" />
-
-3. Sau khi báo đã kết nối thành công, bạn chỉ cần chuyển TV sang cổng HDMI của máy chơi game (PS5 / PS4 / Xbox) là phụ đề tiếng Việt sẽ tự động nổi lên trên hình game!
-
-Chỉnh cỡ chữ, màu chữ, nền, vị trí, độ rộng dòng và giọng đọc ngay trên iPhone. Có nút **Gửi câu thử** để kiểm tra vị trí phụ đề mà không cần vào game.
+Chỉnh cỡ chữ, màu chữ, nền, vị trí, độ rộng dòng và giọng đọc ngay trên iPhone. Có nút **Hiển thị thử** để kiểm tra vị trí phụ đề mà không cần vào game.
 
 ## Lỗi thường gặp
 
@@ -230,7 +235,7 @@ Chỉnh cỡ chữ, màu chữ, nền, vị trí, độ rộng dòng và giọng
 | Sai mã | Mã có thời hạn, nhập mã đang hiện trên TV. |
 | Android TV: bấm cấp quyền nhưng không mở cài đặt | Cài bản 0.2.1 trở lên, bấm **Hướng dẫn cấp quyền thủ công** trong app hoặc làm theo Bước 2 ở trên. |
 | Android TV: phụ đề không hiện trên hình game | Kiểm tra đã cấp quyền hiển thị trên ứng dụng khác. Một số TV mất quyền này sau khi khởi động lại, cấp lại là được. |
-| Android TV: không nghe giọng đọc khi đang ở cổng HDMI | Đổi âm thanh số của TV sang **PCM**. Kiểm tra âm lượng trong **Giọng đọc trên TV** trên iPhone. |
+| Android TV: không nghe giọng đọc khi đang ở cổng HDMI | Đổi âm thanh số của TV sang **PCM**. Kiểm tra âm lượng giọng đọc trong bảng **Phụ đề trên TV** trên iPhone. |
 | TV Xiaomi nội địa: mở app thì app tự tắt, hoặc phụ đề không hiện | Dùng bản riêng [TV Xiaomi nội địa](#tv-xiaomi-nội-địa-trung). Phụ đề chỉ hiện sau khi chuyển sang cổng HDMI. |
 | Phụ đề biến mất sau một lúc | Android TV: cho phép app bỏ qua tối ưu hóa pin. TV LG: mở lại app (thường do đã bấm Home trên remote). |
 | Muốn xóa iPhone đã ghép | Android TV: bấm **Xóa iPhone đã ghép nối** trong app TV. iPhone: bấm **Ngắt** trong màn Phụ đề trên TV. |
