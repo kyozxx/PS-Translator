@@ -146,7 +146,7 @@ Từ bản 0.2.0, giọng đọc tiếng Việt có thể phát ra loa TV cùng 
 
 Từ bản iPhone 4.0 không còn phải kéo khung cho từng chỗ. Nút **Dịch menu** trên màn dịch tự dịch menu, nhiệm vụ, vật phẩm, lựa chọn và nút bấm trong mọi game. Chữ Việt đứng đúng chỗ chữ gốc trên TV, cùng cỡ và màu chữ của game.
 
-1. Trên iPhone, nút **Dịch menu** có hình tia sét là đang tự dịch, từ bản 4.1 bật sẵn cho mọi người. Bấm vào nút để bật, tắt **Tự động dịch** và chọn **Dịch những gì**: Mô tả, Menu, cài đặt, Nút bấm, Nhiệm vụ, Tên kỹ năng, vật phẩm.
+1. Trên iPhone, nút **Dịch menu** có hình tia sét là đang tự dịch, từ bản 4.1 bật sẵn cho mọi người. Bấm vào nút để bật, tắt **Tự động dịch** và chọn **Dịch những gì**: Mô tả, Menu, cài đặt, Nút bấm, Nhiệm vụ, Tên kỹ năng, vật phẩm. Từ bản 4.2, đã nối TV thì chọn được chỗ hiện chữ: **Đè lên chữ gốc** hoặc **Thẻ bên cạnh**. Chữ nháy khi cuộn tủ đồ, quầy hàng thì bật **Cuộn nhanh thì để tiếng Anh**.
 2. Chỉnh phụ đề thoại: bấm nút **TV** ở thanh dưới cùng. Kéo khung ngay trên hình game để đổi chỗ, kéo chấm tròn để đổi độ rộng, chọn **Nền chữ**, **Cỡ chữ**, **Màu chữ**.
 3. **Đè lên phụ đề gốc**: chơi GTA 6 thì bật sẵn, chữ Việt nằm đúng chỗ câu tiếng Anh. Game khác thì chữ Việt đứng ngay phía trên câu tiếng Anh, muốn đè lên thì bật công tắc này.
 4. **Làm mờ phụ đề gốc**: tô lại nền phía sau để chữ tiếng Anh không lộ ra. Bật **Đè lên phụ đề gốc** thì mục này tự bật theo, muốn khác thì bật, tắt riêng.
@@ -157,10 +157,11 @@ Từ bản iPhone 4.0 không còn phải kéo khung cho từng chỗ. Nút **D�
 
 **Ô sau chữ trên TV tối hơn hay lệch màu so với game?** Mỗi TV hiện màu một kiểu, nên app có mục **Khớp màu với TV** (từ bản 4.1):
 
-1. Đang dịch và đã nối TV, mở menu tạm dừng hoặc bản đồ của game. Trên iPhone bấm nút **TV**, rồi bấm **Khớp màu với TV** ở đầu trang. Trong thẻ **Dịch menu** cũng có mục này.
+1. Đang dịch và đã nối TV, mở menu tạm dừng hoặc bản đồ của game. Trên iPhone bấm nút **TV**, rồi bấm **Khớp màu với TV** ở đầu trang. Trong thẻ **Dịch menu** cũng có mục này khi chọn **Đè lên chữ gốc**.
 2. Cách nhanh: bấm **Tự khớp bằng camera**, xoay ngang điện thoại, đưa cả màn hình TV vào khung rồi giữ yên. App tự đo và tự chỉnh.
-3. Hoặc mở **Chỉnh tay**, nhìn lên TV và kéo ba thanh **Độ sáng**, **Ấm lạnh**, **Đậm nhạt** tới khi chỉ còn chữ, không còn thấy ô sau chữ.
-4. Bấm **Lưu**. App nhớ cho TV này.
+3. Không dùng camera thì nhìn lên TV và bấm nút đúng với cái bạn thấy: **Ô tối hơn game**, **Ô sáng hơn game**, **Ô nhạt màu hơn**, **Ô đậm màu hơn**, **Ô ngả xanh hơn**, **Ô ngả vàng hơn** (từ bản 4.2). Bấm tiếp tới khi không còn thấy ô. Muốn chỉnh kỹ hơn thì mở **Chỉnh tay**.
+4. Quanh ô chữ có viền đen thì bật **TV đang bật HDR** (từ bản 4.2). Google TV, Android TV cần app TV bản 4.0.2.
+5. Bấm **Lưu**. App nhớ cho TV này.
 
 Hình camera chỉ dùng để so màu, app không lưu và không gửi đi đâu.
 
