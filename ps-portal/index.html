@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2f">
+<meta name="description" content="Hướng dẫn tiếng Việt cài Android lên PS Portal bằng Q-HEN, dùng Console Translator dịch game tiếng Việt.">
+<meta property="og:title" content="Cài Android lên PS Portal &middot; Console Translator: Dịch game">
+<meta property="og:description" content="Hướng dẫn từng bước cài Android 15 trên PS Portal bằng Q-HEN với Windows/WSL2, rồi cài Console Translator để dịch game.">
+<meta property="og:url" content="https://ps5tiengviet.com/ps-portal/">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/favicon-32.png">
+<title>Cài Android lên PS Portal · Console Translator: Dịch game</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ccb88e14-6aef-4c22-a2d0-f24a6f4bc694"></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-inner">
+    <button class="menu-toggle" id="menuToggle" aria-label="Mở mục lục" aria-expanded="false"><span></span><span></span><span></span></button>
+    <a class="brand" href="../index.html"><span class="brand-mark">CT</span><span>Console Translator <small>Hướng dẫn PS Portal</small></span></a>
+    <button class="search-trigger" id="searchTrigger" aria-label="Tìm kiếm trong hướng dẫn"><span class="search-icon"></span><span class="search-label">Tìm kiếm hướng dẫn</span><kbd>Ctrl K</kbd></button>
+    <a class="download" href="Huong-dan-Q-HEN-PS-Portal-WSL2.md" download>⬇ <span>Tải Markdown</span></a>
+  </div>
+</header>
+<div class="layout" id="top">
+  <aside class="sidebar" id="sidebar">
+    <div class="progress-panel">
+      <div class="progress-top"><strong>Tiến độ của bạn</strong><span id="progressCount">0 / 27</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="27" aria-valuenow="0"><span id="progressBar"></span></div>
+      <button id="resetProgress" class="reset">Đặt lại tiến độ</button>
+    </div>
+    <nav id="toc" aria-label="Mục lục"></nav>
+  </aside>
+  <button id="overlay" class="overlay" aria-label="Đóng mục lục"></button>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">HƯỚNG DẪN TIẾNG VIỆT · WINDOWS / WSL2</div>
+        <h1>PS Portal<br><span>chạy Android 15.</span></h1>
+        <p>Quy trình Q-HEN từ máy nguyên bản đến Android, với hướng dẫn chi tiết cho người mới và lệnh có thể sao chép ngay.</p>
+        <div class="hero-actions"><a id="startLink" class="primary" href="#bước-1.-cài-wsl2-ubuntu">Bắt đầu hướng dẫn</a><a id="compatLink" class="secondary" href="#kiểm-tra-thiết-bị-tương-thích">Kiểm tra tương thích</a></div>
+      </div>
+      <div class="hero-spec">
+        <span>FIRMWARE HỖ TRỢ</span>
+        <strong>≤ 7.3.0</strong>
+        <div class="spec-line"></div>
+        <span>MODEL HỖ TRỢ</span>
+        <div class="model-list"><span>CFI-Y1000</span><span>CFI-Y1001</span><span>CFI-Y1016</span></div>
+        <p>Không hỗ trợ dòng Portal 128GB mới.</p>
+      </div>
+    </section>
+    <div class="quick-warning"><span class="warning-icon">!</span><div><strong>Đọc cảnh báo trước khi thực hiện.</strong><p>Mở khóa bootloader sẽ xóa dữ liệu và có nguy cơ brick máy. Không cập nhật firmware ngoài hướng dẫn.</p></div></div>
+    <article id="guide" class="guide">
+<p><strong>Cập nhật: 31/12/2026</strong></p>
+<section id="nguồn-gốc-hướng-dẫn" class="level2">
+<h2>Nguồn gốc hướng dẫn</h2>
+<p>Hướng dẫn gốc thuộc dự án <a
+href="https://github.com/TheOfficialFloW/Q-HEN">Q-HEN của
+TheOfficialFloW</a>, cùng dự án root PS Portal của <a
+href="https://github.com/milh0usec/psportal-6.0.0-root">milh0usec</a>.
+Mình không phải tác giả của Q-HEN hay các công cụ jailbreak.</p>
+<p>Mình chỉ biên soạn lại hướng dẫn bằng tiếng Việt, bổ sung các bước
+dành cho Windows/WSL2, kinh nghiệm xử lý lỗi và quy trình mình đã thực
+hiện thành công trên PS Portal của mình. Nội dung cũng được đối chiếu
+với tài liệu dự án ngày 31/12/2026; các thay đổi mới chưa được kiểm thử
+lại toàn bộ trên thiết bị thứ hai. Một số kinh nghiệm bổ sung dành cho
+Windows được tham khảo từ <a
+href="https://github.com/mbcrump/psportal-qhen-windows">mbcrump/psportal-qhen-windows</a>
+và điều chỉnh theo cấu trúc công cụ Q-HEN mới nhất.</p>
+</section>
+<section id="miễn-trừ-trách-nhiệm" class="level2">
+<h2>Miễn trừ trách nhiệm</h2>
+<blockquote>
+<p>Hướng dẫn này được chia sẻ nhằm mục đích tham khảo. Việc jailbreak,
+mở khóa bootloader và cài hệ điều hành không chính thức có thể gây mất
+dữ liệu, mất bảo hành, lỗi phần mềm hoặc hư hỏng thiết bị vĩnh viễn
+(brick).</p>
+<p>Người thực hiện tự quyết định, tự chịu trách nhiệm về mọi rủi ro và
+hậu quả phát sinh. Người chia sẻ hướng dẫn không chịu trách nhiệm đối
+với thiệt hại, mất dữ liệu hoặc hư hỏng thiết bị do việc thực hiện hướng
+dẫn, trong phạm vi pháp luật cho phép.</p>
+<p>Nếu không chắc chắn ở bất kỳ bước nào, hãy dừng lại và kiểm tra trước
+khi tiếp tục.</p>
+</blockquote>
+</section>
+<section id="1-kiểm-tra-thiết-bị-tương-thích" class="level2">
+<h2>1. Kiểm tra thiết bị tương thích</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Model PS Portal</th>
+<th>Hỗ trợ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CFI-Y1000</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>CFI-Y1001</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>CFI-Y1016</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>CFI-Y2100</td>
+<td>❌</td>
+</tr>
+<tr class="odd">
+<td>CFI-Y2105</td>
+<td>❌</td>
+</tr>
+<tr class="even">
+<td>CFIJ-18100</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Firmware yêu cầu: 7.3.0 trở xuống.</strong></p>
+<ul>
+<li>Firmware thấp hơn 6.0.0 (ví dụ 1.0.0 hoặc 5.1.0): cập nhật lên 6.0.0
+thông qua Q-HEN.</li>
+<li>Firmware 6.0.0–7.3.0: không cần cập nhật.</li>
+<li>Firmware cao hơn 7.3.0: không nằm trong phạm vi hỗ trợ của hướng dẫn
+này.</li>
+</ul>
+<section id="chuẩn-bị" class="level3">
+<h3>Chuẩn bị</h3>
+<ul>
+<li>PC chạy Windows 11, 22H2 trở lên.</li>
+<li>Cáp USB-C hỗ trợ truyền dữ liệu.</li>
+<li>PC và PS Portal sử dụng cùng mạng LAN.</li>
+<li>Portal còn ít nhất 60% pin (đề xuất), nên cắm sạc.</li>
+<li>PC có ít nhất 50 GB dung lượng trống (đề xuất).</li>
+<li>Sao lưu dữ liệu cần thiết.</li>
+<li>Từ đầu đến khi cài Android thành công, không cho Portal kết nối
+Wi-Fi không qua Q-HEN để tránh cập nhật ngoài ý muốn. Nếu chưa chuẩn bị
+xong PC, để Portal ngoại tuyến.</li>
+</ul>
+<blockquote>
+<p><strong>CẢNH BÁO:</strong> Mở khóa bootloader sẽ xóa dữ liệu và cài
+đặt trên PS Portal. Hiện chưa có phương thức cứu brick công khai bằng
+EDL. Chỉ thực hiện trên thiết bị tương thích và khi đã chấp nhận rủi
+ro.</p>
+</blockquote>
+<hr />
+</section>
+</section>
+<section id="đọc-trước--phân-biệt-các-cửa-sổ-terminal" class="level1">
+<h1>ĐỌC TRƯỚC — PHÂN BIỆT CÁC CỬA SỔ TERMINAL</h1>
+<p>Trong hướng dẫn này sẽ dùng <strong>hai cửa sổ Ubuntu WSL</strong> và
+<strong>một cửa sổ Windows PowerShell</strong>. Không cần mở tất cả ngay
+từ đầu.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Tên trong hướng dẫn</th>
+<th>Mở khi nào?</th>
+<th>Dùng để làm gì?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Cửa sổ P — Windows PowerShell (Administrator)</strong></td>
+<td>Bước 1</td>
+<td>Cài WSL, USBIPD, thiết lập mạng và chuyển USB sang WSL. Không nhập
+lệnh Linux tại đây.</td>
+</tr>
+<tr class="even">
+<td><strong>Cửa sổ 1 — Ubuntu WSL</strong></td>
+<td>Bước 4</td>
+<td>Cài công cụ, build Q-HEN, chuẩn bị Jailbreak. Từ bước 13, cửa sổ này
+chạy proxy liên tục.</td>
+</tr>
+<tr class="odd">
+<td><strong>Cửa sổ 2 — Ubuntu WSL</strong></td>
+<td>Bước 17</td>
+<td>Kết nối ADB, giải mã firmware, mở khóa bootloader, build GSI và
+sideload.</td>
+</tr>
+</tbody>
+</table>
+<section id="cách-mở-windows-powershell" class="level2">
+<h2>Cách mở Windows PowerShell</h2>
+<ol type="1">
+<li>Bấm phím <strong>Windows</strong> trên bàn phím.</li>
+<li>Gõ <strong>PowerShell</strong>.</li>
+<li>Để mở cửa sổ P, bấm chuột phải vào Windows PowerShell → <strong>Run
+as administrator</strong> → chọn Yes nếu Windows hỏi.</li>
+<li>Dòng nhắc lệnh Windows thường có dạng
+<code>PS C:\WINDOWS\system32&gt;</code>. Đây vẫn là Windows, không phải
+Ubuntu.</li>
+</ol>
+</section>
+<section id="cách-mở-một-cửa-sổ-ubuntu-wsl-mới" class="level2">
+<h2>Cách mở một cửa sổ Ubuntu WSL mới</h2>
+<ol type="1">
+<li>Từ Windows, bấm phím Windows, tìm PowerShell và mở <strong>một cửa
+sổ mới</strong> (không đóng cửa sổ đang chạy proxy).</li>
+<li>Nhập:</li>
+</ol>
+<pre class="powershell"><code>wsl -d Ubuntu-24.04</code></pre>
+<ol start="3" type="1">
+<li>Sau khi thấy dòng nhắc lệnh dạng <code>tenuser@tenmay:~$</code> hoặc
+<code>tenuser@tenmay:/mnt/c/WINDOWS/system32$</code>, bạn đã vào
+Ubuntu.</li>
+</ol>
+<p><strong>Mẹo cho người mới:</strong> Chỉ copy phần lệnh bên trong
+khung code, không copy chữ <code>PS C:\...</code> hoặc dấu nhắc lệnh
+<code>$</code>. Nhập từng khối theo thứ tự, chờ khối trước hoàn tất mới
+làm tiếp. Nếu dán vào bị dính ký tự <code>^[[200~</code> hoặc dấu
+<code>~</code> ở cuối, xóa dòng lỗi và gõ lại bằng tay. Khi Ubuntu yêu
+cầu mật khẩu sudo, gõ mật khẩu đã tạo lúc cài Ubuntu; lúc nhập sẽ không
+hiện ký tự trên màn hình.</p>
+<blockquote>
+<p>Không bấm Ctrl+C hoặc đóng cửa sổ đang chạy proxy, mở khóa bootloader
+hoặc sideload trong lúc tiến trình đang thực hiện. Đến bước 17 mới mở
+cửa sổ 2.</p>
+</blockquote>
+<hr />
+</section>
+</section>
+<section id="phần-1--cài-đặt-môi-trường-windows" class="level1">
+<h1>PHẦN 1 — CÀI ĐẶT MÔI TRƯỜNG WINDOWS</h1>
+<section id="bước-1-cài-wsl2-ubuntu" class="level2">
+<h2>Bước 1. Cài WSL2 Ubuntu</h2>
+<p>🪟 <strong>Thao tác tại Cửa sổ P — Windows PowerShell
+(Administrator).</strong></p>
+<p>Mở Cửa sổ P như phần hướng dẫn phân biệt Terminal ở trên. Nếu chưa có
+Ubuntu-24.04, chạy:</p>
+<pre class="powershell"><code>wsl --install -d Ubuntu-24.04</code></pre>
+<p>Cập nhật WSL:</p>
+<pre class="powershell"><code>wsl --update</code></pre>
+<p>Khởi động lại PC nếu được yêu cầu. Nếu cài mới Ubuntu, mở Ubuntu và
+hoàn tất việc tạo tài khoản Linux.</p>
+<p>Kiểm tra:</p>
+<pre class="powershell"><code>wsl -l -v</code></pre>
+<p>Kết quả phải có Ubuntu-24.04 và VERSION là <code>2</code>. Nếu
+Ubuntu-24.04 đã cài nhưng đang ở WSL 1, chỉ chuyển sang WSL 2 tại giai
+đoạn này:</p>
+<pre class="powershell"><code>wsl --set-version Ubuntu-24.04 2</code></pre>
+<p>Nếu Ubuntu đã ở WSL 2 thì không cần cài lại.</p>
+</section>
+<section id="bước-2-thiết-lập-mạng-wsl" class="level2">
+<h2>Bước 2. Thiết lập mạng WSL</h2>
+<p>🪟 <strong>Tiếp tục tại Cửa sổ P — Windows PowerShell.</strong></p>
+<p>Trong PowerShell, chạy:</p>
+<pre class="powershell"><code>notepad $env:USERPROFILE\.wslconfig</code></pre>
+<p>Thêm cấu hình sau (giữ lại thiết lập khác nếu đã có, không tạo trùng
+mục <code>[wsl2]</code>):</p>
+<pre class="ini"><code>[wsl2]
+networkingMode=mirrored</code></pre>
+<p>Lưu file, sau đó chạy:</p>
+<pre class="powershell"><code>wsl --shutdown</code></pre>
+<p>Chế độ mirrored giúp các thiết bị trong mạng LAN kết nối trực tiếp
+đến dịch vụ chạy trên WSL. Xem <a
+href="https://learn.microsoft.com/en-us/windows/wsl/networking">hướng
+dẫn mạng WSL của Microsoft</a>.</p>
+<p>Chỉ thực hiện bước tắt WSL ở giai đoạn chuẩn bị này, không tắt WSL
+trong khi đang cài hoặc mở khóa Portal.</p>
+</section>
+<section id="bước-3-cài-usbipd" class="level2">
+<h2>Bước 3. Cài USBIPD</h2>
+<p>🪟 <strong>Tiếp tục tại Cửa sổ P — Windows PowerShell.</strong></p>
+<p>Cài trước để tránh phát sinh lỗi khi đến bước kết nối USB. USBIPD cần
+thiết cho phương án sideload qua WSL đã được mình sử dụng thành công.
+Nếu chọn sideload bằng ADB Windows ở phương án B (bước 26) thì không cần
+USBIPD.</p>
+<pre class="powershell"><code>winget install --interactive --exact dorssel.usbipd-win</code></pre>
+<p>Hoàn tất yêu cầu cài đặt hoặc khởi động lại PC nếu trình cài đặt yêu
+cầu, trước khi đụng đến Portal. Sau khi cài xong, đóng và mở lại Cửa sổ
+P bằng quyền Administrator (lúc này chưa có proxy đang chạy), rồi kiểm
+tra:</p>
+<pre class="powershell"><code>usbipd --version</code></pre>
+<p>Nếu xuất hiện số phiên bản là thành công.</p>
+<hr />
+</section>
+</section>
+<section id="phần-2--cài-đặt-q-hen" class="level1">
+<h1>PHẦN 2 — CÀI ĐẶT Q-HEN</h1>
+<section id="bước-4-mở-ubuntu" class="level2">
+<h2>Bước 4. Mở Ubuntu</h2>
+<p>🐧 <strong>Mở Cửa sổ 1 — Ubuntu WSL mới.</strong></p>
+<ol type="1">
+<li>Giữ Cửa sổ P (Windows PowerShell) để dùng về sau.</li>
+<li>Bấm phím Windows → gõ PowerShell → Enter để mở một cửa sổ PowerShell
+khác.</li>
+<li>Tại cửa sổ mới, nhập:</li>
+</ol>
+<pre class="powershell"><code>wsl -d Ubuntu-24.04</code></pre>
+<ol start="4" type="1">
+<li>Cửa sổ mới này được gọi là <strong>Cửa sổ 1</strong>. Chờ xuất hiện
+dòng nhắc lệnh Linux dạng <code>tenuser@tenmay:...$</code>. Từ đây nhập
+các lệnh Ubuntu vào Cửa sổ 1.</li>
+</ol>
+<p>Kiểm tra:</p>
+<pre class="bash"><code>uname -m</code></pre>
+<p>Kết quả phải là:</p>
+<pre class="text"><code>x86_64</code></pre>
+<p><strong>Tất cả lệnh Linux phải chạy trong Ubuntu, không chạy trực
+tiếp trong PowerShell.</strong> Dòng nhắc lệnh Ubuntu thường có dạng
+<code>ten_user@ten_may:~$</code>.</p>
+</section>
+<section id="bước-5-cài-các-công-cụ-cần-thiết" class="level2">
+<h2>Bước 5. Cài các công cụ cần thiết</h2>
+<p>🐧 <strong>Tiếp tục tại Cửa sổ 1 (Ubuntu WSL).</strong></p>
+<pre class="bash"><code>sudo apt update
+sudo apt install -y build-essential git curl unzip xz-utils python3 clang llvm lld make e2fsprogs util-linux default-jdk adb network-manager dnsmasq-base iptables iw</code></pre>
+</section>
+<section id="bước-6-cài-mitmproxy" class="level2">
+<h2>Bước 6. Cài Mitmproxy</h2>
+<p>🐧 <strong>Tiếp tục tại Cửa sổ 1 (Ubuntu WSL).</strong></p>
+<pre class="bash"><code>curl -fsSL https://downloads.mitmproxy.org/12.3.1/mitmproxy-12.3.1-linux-x86_64.tar.gz | sudo tar -xz -C /usr/bin</code></pre>
+<p>Kiểm tra:</p>
+<pre class="bash"><code>mitmdump --version</code></pre>
+<p>Yêu cầu mitmproxy 12.3 trở lên có hỗ trợ <code>--emudhra</code>.</p>
+</section>
+<section id="bước-7-cài-android-sdk-và-ndk" class="level2">
+<h2>Bước 7. Cài Android SDK và NDK</h2>
+<p>🐧 <strong>Tiếp tục tại Cửa sổ 1 (Ubuntu WSL).</strong></p>
+<pre class="bash"><code>export ANDROID_HOME=&quot;$HOME/Android/Sdk&quot;
+export PATH=&quot;$PATH:$ANDROID_HOME/tools:$ANDROID_HOME/tools/bin:$ANDROID_HOME/platform-tools&quot;</code></pre>
+<pre class="bash"><code>echo &#39;export ANDROID_HOME=&quot;$HOME/Android/Sdk&quot;&#39; &gt;&gt; ~/.bashrc
+echo &#39;export PATH=&quot;$PATH:$ANDROID_HOME/tools:$ANDROID_HOME/tools/bin:$ANDROID_HOME/platform-tools&quot;&#39; &gt;&gt; ~/.bashrc</code></pre>
+<pre class="bash"><code>curl -fsSL https://dl.google.com/android/cli/latest/linux_x86_64/install.sh | bash</code></pre>
+<pre class="bash"><code>~/.local/bin/android sdk install &quot;build-tools;34.0.0&quot; &quot;platforms;android-34&quot; &quot;ndk;26.3.11579264&quot;</code></pre>
+<p>Nếu được yêu cầu, chấp nhận các điều khoản SDK để hoàn tất cài
+đặt.</p>
+</section>
+<section id="bước-8-cài-rust" class="level2">
+<h2>Bước 8. Cài Rust</h2>
+<p>🐧 <strong>Tiếp tục tại Cửa sổ 1 (Ubuntu WSL).</strong></p>
+<pre class="bash"><code>curl --proto &#39;=https&#39; --tlsv1.2 -sSf https://sh.rustup.rs | sh</code></pre>
+<p>Chọn cài đặt mặc định nếu được hỏi.</p>
+<pre class="bash"><code>. &quot;$HOME/.cargo/env&quot;
+rustup default stable
+rustup target add aarch64-linux-android aarch64-unknown-linux-musl</code></pre>
+</section>
+<section id="bước-9-tải-và-build-q-hen" class="level2">
+<h2>Bước 9. Tải và build Q-HEN</h2>
+<p>🐧 <strong>Tiếp tục tại Cửa sổ 1 (Ubuntu WSL).</strong></p>
+<pre class="bash"><code>cd ~
+git clone https://github.com/TheOfficialFloW/Q-HEN.git
+cd Q-HEN</code></pre>
+<pre class="bash"><code>cargo fetch --locked
+make -j&quot;$(nproc)&quot;</code></pre>
+<p>Chờ build hoàn tất. Kiểm tra các công cụ đã được tạo:</p>
+<pre class="bash"><code>ls -lh build/host/qhen_serve
+ls -lh build/host/qhen_ota_build
+ls -lh build/android/qhen_unlock
+ls -lh build/android/qhen_pup_decrypt</code></pre>
+<p>Tất cả file trên phải tồn tại và có quyền thực thi. Kiểm tra thêm
+phiên bản mã nguồn và dung lượng ổ:</p>
+<pre class="bash"><code>git rev-parse --short HEAD
+df -h .
+adb version</code></pre>
+<p>Phiên bản Q-HEN được đối chiếu trong hướng dẫn này là
+<code>b5a36d8</code>. Nếu dùng phiên bản khác, kiểm tra README tương ứng
+trước khi tiếp tục. Nếu build báo lỗi, không bỏ qua hoặc dùng lại công
+cụ từ bản cũ.</p>
+<blockquote>
+<p>Bản Q-HEN cũ sử dụng các đường dẫn như
+<code>host/qhen_serve/qhen_serve</code> và
+<code>android/qhen_unlock/qhen_unlock</code>. Hướng dẫn này sử dụng cấu
+trúc thư mục <code>build/</code> của mã nguồn Q-HEN ngày 31/12/2026.
+Không trộn công cụ từ hai phiên bản.</p>
+</blockquote>
+<hr />
+</section>
+</section>
+<section id="phần-3--jailbreak-ps-portal" class="level1">
+<h1>PHẦN 3 — JAILBREAK PS PORTAL</h1>
+<section id="bước-10-tải-mã-nguồn-jailbreak" class="level2">
+<h2>Bước 10. Tải mã nguồn Jailbreak</h2>
+<p>🐧 <strong>Tiếp tục tại Cửa sổ 1 (Ubuntu WSL).</strong></p>
+<pre class="bash"><code>cd ~/Q-HEN
+git clone https://github.com/milh0usec/psportal-6.0.0-root.git</code></pre>
+<p>Nếu thư mục Q-HEN và repo root đã có từ trước, không clone đè lên.
+Vào đúng thư mục Q-HEN và cập nhật mã nguồn:</p>
+<pre class="bash"><code>git pull --ff-only
+git -C psportal-6.0.0-root pull --ff-only</code></pre>
+<p>Nếu vừa cập nhật Q-HEN, chạy lại:</p>
+<pre class="bash"><code>cargo fetch --locked
+make -j&quot;$(nproc)&quot;</code></pre>
+<p>Nếu Git báo có thay đổi cục bộ hoặc xung đột, không dùng lệnh ép xóa.
+Dừng lại để kiểm tra hoặc sử dụng thư mục clone mới.</p>
+<p>Kiểm tra commit của repo root:</p>
+<pre class="bash"><code>git -C psportal-6.0.0-root rev-parse --short HEAD</code></pre>
+<p>Bản đã đối chiếu và được sử dụng thành công trong lần thử là
+<code>5ca6107</code>. Không sử dụng bộ file Jailbreak đã tạo từ mã nguồn
+cũ vì các phiên bản trước có lỗi liên quan đến Root ADB và tình trạng
+Jailbreaking bị treo.</p>
+</section>
+<section id="bước-11-chuẩn-bị-file-jailbreak" class="level2">
+<h2>Bước 11. Chuẩn bị file Jailbreak</h2>
+<p>🐧 <strong>Tiếp tục tại Cửa sổ 1 (Ubuntu WSL), trong thư mục
+~/Q-HEN.</strong></p>
+<section id="tránh-xung-đột-adb-giữa-windows-và-wsl" class="level3">
+<h3>Tránh xung đột ADB giữa Windows và WSL</h3>
+<p>Nếu từng cài ADB trên Windows, trong WSL mirrored có thể xảy ra xung
+đột cổng mặc định 5037 khiến <code>adb start-server</code> đứng mãi hoặc
+báo Address already in use. Để tách riêng hai máy chủ ADB, có thể đặt
+ADB WSL dùng cổng 5038 <strong>ngay từ trước bước chuẩn bị file
+Jailbreak</strong>:</p>
+<pre class="bash"><code>export ANDROID_ADB_SERVER_PORT=5038</code></pre>
+<p>Nếu chọn cổng 5038, chạy cùng lệnh export trong <strong>mọi cửa sổ
+Ubuntu mới</strong> trước khi dùng ADB (kể cả Terminal 2). Có thể lưu
+vào ~/.bashrc để khỏi nhập lại:</p>
+<pre class="bash"><code>grep -qxF &#39;export ANDROID_ADB_SERVER_PORT=5038&#39; ~/.bashrc || echo &#39;export ANDROID_ADB_SERVER_PORT=5038&#39; &gt;&gt; ~/.bashrc</code></pre>
+<p>Đây là cổng máy chủ ADB <strong>trên PC</strong>, không phải cổng kết
+nối Portal (Portal vẫn dùng 5555). Nếu chỉ dùng ADB WSL và không gặp
+xung đột, có thể giữ nguyên cổng mặc định 5037 như lần cài thực tế của
+mình. Không chuyển cổng giữa quá trình jailbreak hoặc cài đặt.</p>
+</section>
+<section id="tạo-bộ-web" class="level3">
+<h3>Tạo bộ web</h3>
+<p>Trong thư mục Q-HEN, copy <strong>nguyên khối lệnh</strong> từ đầu
+đến dòng EOF cuối cùng:</p>
+<pre class="bash"><code>adb start-server
+python3 - &lt;&lt;&#39;EOF&#39;
+import pathlib, sys
+sys.path.insert(0, &quot;psportal-6.0.0-root/tools&quot;)
+import build_and_flash as bf
+d = bf.stage_fw73_variant(with_apk=False)
+key = (pathlib.Path.home() / &quot;.android/adbkey.pub&quot;).read_text().strip()
+p = d / &quot;root_adb_payload.js&quot;
+p.write_text(p.read_text().replace(&quot;__ADB_PUB_KEY__&quot;, key, 1))
+r = d / &quot;root_adb.js&quot;
+cmd = &#39;F=/dev/__properties__/u:object_r:build_prop:s0; O=$(grep -abom1 ro.debuggable $F); [ $O ] &amp;&amp; printf 1 | dd of=$F bs=1 seek=$((${O%%:*}-92)) conv=notrunc&#39;
+r.write_text(r.read_text().replace(&#39;&quot;#!/system/bin/sh&quot;,&#39;, f&#39;&quot;#!/system/bin/sh&quot;, &quot;{cmd}&quot;,&#39;, 1))
+EOF</code></pre>
+<p>Bước này tạo lại bộ web và sử dụng khóa ADB của máy tính theo <a
+href="https://github.com/TheOfficialFloW/Q-HEN#prepare-exploit">README
+chính thức</a>.</p>
+<p>Kiểm tra:</p>
+<pre class="bash"><code>ls -l psportal-6.0.0-root/build/www_fw73/</code></pre>
+<p>Các file <code>index.html</code>, <code>root_adb.js</code>,
+<code>root_adb_payload.js</code>, <code>root_ui.js</code> và
+<code>v8prim.js</code> phải được tạo. Nếu có lỗi, dừng lại và đối chiếu
+tài liệu của dự án.</p>
+</section>
+</section>
+<section id="bước-12-kiểm-tra-cổng-proxy" class="level2">
+<h2>Bước 12. Kiểm tra cổng proxy</h2>
+<p>🐧 <strong>Tiếp tục tại Cửa sổ 1 (Ubuntu WSL).</strong></p>
+<pre class="bash"><code>sudo ss -ltnp &#39;sport = :8080&#39;</code></pre>
+<p>Nếu không có tiến trình nào sử dụng cổng 8080 thì tiếp tục.</p>
+<p>Nếu có tiến trình <code>mitmdump</code> cũ, xác định PID và tắt đúng
+tiến trình đó. Ví dụ, nếu PID thực tế là 437:</p>
+<pre class="bash"><code>sudo kill 437</code></pre>
+<p>Sau đó kiểm tra lại:</p>
+<pre class="bash"><code>sudo ss -ltnp &#39;sport = :8080&#39;</code></pre>
+<p><strong>437 chỉ là ví dụ. Không sao chép PID này nếu kết quả trên máy
+khác.</strong> Đây là lỗi đã gặp thực tế khiến proxy mới không khởi động
+được.</p>
+</section>
+<section id="bước-13-khởi-động-q-hen-proxy" class="level2">
+<h2>Bước 13. Khởi động Q-HEN Proxy</h2>
+<p>🐧 <strong>Chạy tại Cửa sổ 1 (Ubuntu WSL). Từ đây cửa sổ này chỉ để
+chạy proxy.</strong></p>
+<pre class="bash"><code>cd ~/Q-HEN
+./build/host/qhen_serve --proxy --web-dir psportal-6.0.0-root/build/www_fw73</code></pre>
+<p>Kết quả:</p>
+<pre class="text"><code>[*] Starting mitmdump in proxy mode
+[+] Configure HTTP proxy on Portal: 192.168.x.x:8080</code></pre>
+<p>Ghi lại địa chỉ IP thực tế hiển thị. Từ lúc này, Cửa sổ 1 sẽ liên tục
+in log và có thể không trả về dấu nhắc lệnh — đây là bình thường.
+<strong>Không nhập thêm lệnh, không Ctrl+C, không đóng Cửa sổ 1</strong>
+cho đến khi Android đã cài đặt và khởi động thành công. Không chạy đồng
+thời một proxy Q-HEN khác.</p>
+</section>
+<section id="bước-14-kết-nối-wi-fi-trên-ps-portal" class="level2">
+<h2>Bước 14. Kết nối Wi-Fi trên PS Portal</h2>
+<p>🎮 <strong>Thao tác trên PS Portal. Quan sát log Cửa sổ 1. Nếu cần
+sửa firewall thì quay lại Cửa sổ P.</strong></p>
+<p>Trong màn hình danh sách mạng Wi-Fi của Portal, cuộn xuống cuối danh
+sách và chọn <strong>+ Set Up Manually (Thiết lập thủ công)</strong>.
+Không bấm trực tiếp vào tên mạng Wi-Fi vì Portal có thể tự kết nối mà
+không hiện ô Proxy.</p>
+<p>Nhập SSID (tên Wi-Fi), mật khẩu và loại bảo mật phù hợp với mạng nhà
+bạn (ví dụ WPA2-PSK), sau đó nhập các thông số sau:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Thiết lập</th>
+<th>Giá trị</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IP Address</td>
+<td>Automatic</td>
+</tr>
+<tr class="even">
+<td>DNS</td>
+<td>Automatic</td>
+</tr>
+<tr class="odd">
+<td>Proxy Server</td>
+<td>Use</td>
+</tr>
+<tr class="even">
+<td>Proxy Address</td>
+<td>IP hiển thị trong Terminal 1</td>
+</tr>
+<tr class="odd">
+<td>Proxy Port</td>
+<td>8080</td>
+</tr>
+</tbody>
+</table>
+<p>Khi kết nối thành công, Terminal xuất hiện:</p>
+<pre class="text"><code>[+] Portal connected: 192.168.x.x</code></pre>
+<p>Khi nhập xong, ẩn bàn phím ảo và cuộn xuống cuối biểu mẫu để bấm
+lưu/kết nối. Việc bấm Back có thể bỏ thiết lập chưa lưu. Nếu kiểm tra
+kết nối trên Portal báo lỗi nhưng log proxy vẫn có lưu lượng, không vội
+kết nối lại Wi-Fi không proxy; kiểm tra các log và IP trước.</p>
+<p>Ghi lại IP Portal (khác IP proxy) để sử dụng ADB sau này.</p>
+<p>Nếu không xuất hiện, kiểm tra mạng mirrored, Windows Firewall và đảm
+bảo hai thiết bị cùng mạng LAN (không dùng Wi-Fi khách có cô lập thiết
+bị).</p>
+<p>Nếu không có lưu lượng từ Portal, có thể cần mở cả hai lớp firewall
+(Hyper-V của WSL và Windows Defender Firewall), giới hạn riêng cổng TCP
+8080 trên mạng LAN tin cậy.</p>
+<p>Quay lại <strong>Cửa sổ P — Windows PowerShell Administrator</strong>
+(nếu đã đóng thì mở PowerShell mới với quyền Administrator, không vào
+WSL). Xem cấu hình IP bằng:</p>
+<pre class="powershell"><code>ipconfig</code></pre>
+<p>Xác định dải mạng LAN thật của mình. Ví dụ PC có IP 192.168.100.39 và
+subnet mask 255.255.255.0 thì CIDR là 192.168.100.0/24. Đây chỉ là ví
+dụ, không dùng nguyên nếu mạng khác.</p>
+<p>Chạy:</p>
+<pre class="powershell"><code>$LanCidr = Read-Host &quot;Nhap CIDR LAN cua ban (vi du 192.168.100.0/24)&quot;
+New-NetFirewallHyperVRule -Name &quot;QHEN-Proxy-8080&quot; -DisplayName &quot;Q-HEN proxy 8080&quot; -Direction Inbound -VMCreatorId &#39;{40E0AC32-46A5-438A-A0B2-2B479E8F2E90}&#39; -Protocol TCP -LocalPorts 8080 -RemoteAddresses $LanCidr -Action Allow
+New-NetFirewallRule -Name &quot;QHEN-Proxy-8080-Windows&quot; -DisplayName &quot;Q-HEN proxy 8080 Windows LAN&quot; -Direction Inbound -Protocol TCP -LocalPort 8080 -RemoteAddress $LanCidr -Profile Private -Action Allow</code></pre>
+<p>Chỉ tạo nếu cần và mỗi quy tắc chỉ tạo một lần. Nếu mạng nhà đang
+được phân loại Public, chỉ đổi sang Private nếu đây thực sự là mạng
+riêng tin cậy. Không tắt toàn bộ firewall, không mở cổng trên router ra
+Internet. Trong mirrored mode, thử cổng LAN từ chính PC có thể cho kết
+quả âm tính dù Portal kết nối được; ưu tiên xác nhận bằng lưu lượng từ
+Portal ở Terminal 1.</p>
+<p>Xem <a
+href="https://learn.microsoft.com/en-us/windows/wsl/networking#mirrored-mode-networking">hướng
+dẫn mạng WSL của Microsoft</a> và kinh nghiệm thực tế của <a
+href="https://github.com/mbcrump/psportal-qhen-windows#the-windows-specific-findings-the-point-of-this-repo">mbcrump</a>.</p>
+</section>
+<section id="bước-15-cập-nhật-lên-firmware-600-nếu-cần" class="level2">
+<h2>Bước 15. Cập nhật lên firmware 6.0.0 nếu cần</h2>
+<p>🎮 <strong>Thao tác trên PS Portal. Quan sát log Cửa sổ
+1.</strong></p>
+<p><strong>Bỏ qua bước này nếu Portal đã chạy firmware
+6.0.0–7.3.0.</strong></p>
+<p>Nếu Portal đang sử dụng firmware thấp hơn 6.0.0:</p>
+<ol type="1">
+<li>Vào màn hình cập nhật phần mềm hệ thống.</li>
+<li>Kiểm tra Terminal có dòng <code>Fetching info.json</code>.</li>
+<li>Nếu không thấy dòng <code>Fetching info.json</code>, <strong>không
+được bấm Tải về</strong>. Chỉ tải khi Q-HEN đang hoạt động đúng và đã
+xác nhận đang cung cấp bản 6.0.0.</li>
+<li>Chờ cập nhật hoàn tất, để Portal tự khởi động lại và tiếp tục dùng
+proxy Q-HEN.</li>
+</ol>
+<p>Nếu log báo chặn firmware 8.0.0 và máy đã chạy 6.0.0 trở lên thì bỏ
+qua cập nhật.</p>
+<p><strong>Tuyệt đối không cập nhật firmware trên Wi-Fi thông thường khi
+chưa cài Android thành công.</strong></p>
+</section>
+<section id="bước-16-mở-trang-jailbreak" class="level2">
+<h2>Bước 16. Mở trang Jailbreak</h2>
+<p>🎮 <strong>Thao tác trên PS Portal. Quan sát log Cửa sổ
+1.</strong></p>
+<p><strong>Đối với Portal chưa hoàn tất thiết lập ban đầu:</strong></p>
+<ul>
+<li>Tại màn hình cập nhật phần mềm hệ thống, bấm nút Options để mở
+<strong>Xem chi tiết</strong> (View Details).</li>
+</ul>
+<p><strong>Đối với Portal đã thiết lập:</strong></p>
+<ul>
+<li>Vào Settings → Legal Notices → Other Documents.</li>
+<li>Bấm một đường link để mở trình duyệt.</li>
+</ul>
+<p>Trang Q-HEN sẽ xuất hiện. Terminal 1 thường ghi các dòng
+<code>Serving index.html</code>, <code>GET .../v8prim.js</code>,
+<code>GET .../root_adb.js</code> và các file web khác. Nếu không tải
+được trang Q-HEN, không bấm cập nhật firmware. Kiểm tra proxy và các
+file đã tạo ở bước 11.</p>
+<p>Bấm <strong>Jailbreak một lần</strong>, chờ Terminal xử lý. Nếu thất
+bại, khởi động lại Portal trước khi thử lại. Không bấm liên tục.</p>
+<p>Kết quả cần tìm trong Terminal:</p>
+<pre class="text"><code>[REPORT] raw.verdict: SHELL_OK</code></pre>
+</section>
+<section id="bước-17-kết-nối-adb" class="level2">
+<h2>Bước 17. Kết nối ADB</h2>
+<p>🐧 <strong>Mở Cửa sổ 2 (Ubuntu WSL mới), tuyệt đối không đóng Cửa sổ
+1 đang chạy proxy.</strong></p>
+<p>Thực hiện từng thao tác sau:</p>
+<ol type="1">
+<li>Giữ nguyên Cửa sổ 1 đang chạy proxy, không bấm Ctrl+C.</li>
+<li>Bấm phím Windows trên bàn phím, gõ PowerShell rồi Enter để mở
+<strong>một cửa sổ PowerShell mới</strong>.</li>
+<li>Trong cửa sổ mới, khi thấy dòng <code>PS C:\...</code>, nhập:</li>
+</ol>
+<pre class="powershell"><code>wsl -d Ubuntu-24.04</code></pre>
+<ol start="4" type="1">
+<li>Khi xuất hiện dòng nhắc Linux <code>tenuser@tenmay:...$</code>, đây
+là <strong>Cửa sổ 2</strong>.</li>
+<li>Trong Cửa sổ 2 nhập:</li>
+</ol>
+<pre class="bash"><code>cd ~/Q-HEN</code></pre>
+<p>Nếu ở bước 11 đã chọn cổng ADB WSL 5038, chạy tiếp:</p>
+<pre class="bash"><code>export ANDROID_ADB_SERVER_PORT=5038</code></pre>
+<p>Thay địa chỉ mẫu <code>192.168.x.x</code> bằng IP thực tế của Portal
+xuất hiện trong dòng <code>Portal connected:</code> ở Cửa sổ 1. Không
+dùng IP PC/proxy.</p>
+<p>Ví dụ Portal có IP 192.168.100.221 thì lệnh là
+<code>adb connect 192.168.100.221:5555</code>. Đây chỉ là ví dụ, mỗi
+mạng có IP khác nhau.</p>
+<p>Tại Cửa sổ 2, chạy các lệnh sau:</p>
+<pre class="bash"><code>adb connect 192.168.x.x:5555
+adb devices -l
+adb shell id</code></pre>
+<p>Kết quả yêu cầu:</p>
+<pre class="text"><code>uid=0(root)</code></pre>
+<p>Nếu chỉ hiện <code>uid=2000(shell)</code>, làm theo hướng dẫn Root
+của dự án:</p>
+<pre class="bash"><code>adb root
+adb connect 192.168.x.x:5555
+adb shell id</code></pre>
+<p><strong>Chỉ tiếp tục khi xác nhận <code>uid=0(root)</code>.</strong>
+Nếu ADB chưa có quyền root, dừng lại để kiểm tra phiên bản và log. Không
+đánh đồng <code>SHELL_OK</code> với quyền root thành công.</p>
+<p>Kiểm tra thêm firmware và dung lượng trống:</p>
+<pre class="bash"><code>adb shell getprop ro.build.display.id
+adb shell df -h /data
+df -h .</code></pre>
+<p>Firmware phải nằm trong phạm vi 6.0.0–7.3.0. Portal cần đủ dung lượng
+để chứa ZIP khoảng 1,3 GB; nên còn ít nhất 2 GB trống trước khi giải mã.
+Nếu có nhiều thiết bị ADB, ngắt các thiết bị khác đang kết nối để tránh
+thao tác nhầm máy.</p>
+<p>Sau bước 17, cả ba cửa sổ có vai trò rõ ràng:</p>
+<ul>
+<li><strong>Cửa sổ P:</strong> Windows PowerShell, để dành cho các bước
+USB.</li>
+<li><strong>Cửa sổ 1:</strong> Ubuntu WSL đang chạy proxy, chỉ quan sát
+log.</li>
+<li><strong>Cửa sổ 2:</strong> Ubuntu WSL đang ở ~/Q-HEN và thực hiện
+các lệnh ADB.</li>
+</ul>
+<hr />
+</section>
+</section>
+<section id="phần-4--giải-mã-firmware" class="level1">
+<h1>PHẦN 4 — GIẢI MÃ FIRMWARE</h1>
+<section id="bước-18-tải-firmware-800-về-pc" class="level2">
+<h2>Bước 18. Tải firmware 8.0.0 về PC</h2>
+<p>🐧 <strong>Tiếp tục tại Cửa sổ 2 (Ubuntu WSL), trong thư mục
+~/Q-HEN.</strong></p>
+<p>Tại Terminal 2 trong thư mục Q-HEN, tải đúng tệp firmware 8.0.0 theo
+README chính thức:</p>
+<pre class="bash"><code>curl -fLO http://dwc.dl.playstation.net/dwc/prod/M1zrjgm2VFNiAdesQ9RJWXY5ILZkhE0o/package/2026_1116/3443b923502bd29b5ab564c8e9b5e6772120933fd413b3c9bf1e599e8fce03bd/PS_Portal_remote_player_8.0.0.pup</code></pre>
+<p>Đây là file dùng làm nguyên liệu cài Android, <strong>không phải cập
+nhật trực tiếp firmware Portal lên 8.0.0</strong>.</p>
+</section>
+<section id="bước-19-giải-mã-firmware" class="level2">
+<h2>Bước 19. Giải mã firmware</h2>
+<p>🐧 <strong>Tiếp tục tại Cửa sổ 2 (Ubuntu WSL).</strong></p>
+<p>Chép công cụ giải mã vào Portal:</p>
+<pre class="bash"><code>adb push build/android/qhen_pup_decrypt /data/local/tmp/
+adb shell chmod 755 /data/local/tmp/qhen_pup_decrypt</code></pre>
+<p>Kiểm tra cổng 8000 chưa bị chiếm dụng:</p>
+<pre class="bash"><code>ss -ltnp &#39;sport = :8000&#39;</code></pre>
+<p>Nếu có tiến trình đang nghe cổng này, xác định và xử lý xung đột
+trước khi tiếp tục.</p>
+<p>Tạo kết nối để Portal đọc file trên WSL, trong cùng cửa sổ Terminal
+2:</p>
+<pre class="bash"><code>adb reverse tcp:8000 tcp:8000
+python3 -m http.server 8000 --bind 127.0.0.1 &amp;
+HTTP_PID=$!</code></pre>
+<p>Giải mã:</p>
+<pre class="bash"><code>adb shell &#39;/data/local/tmp/qhen_pup_decrypt -i http://127.0.0.1:8000/PS_Portal_remote_player_8.0.0.pup -o /data/ota_package/PS_Portal_remote_player_8.0.0.zip&#39;</code></pre>
+<p>Chờ 100% và xuất hiện thông báo <code>Decrypted to...</code>. Sau đó,
+tại cùng Terminal 2:</p>
+<pre class="bash"><code>kill &quot;$HTTP_PID&quot;
+adb reverse --remove tcp:8000</code></pre>
+<p>Nếu quá trình giải mã thất bại, dừng lại và kiểm tra lỗi; không mở
+khóa bootloader.</p>
+</section>
+<section id="bước-20-chép-firmware-đã-giải-mã-về-pc" class="level2">
+<h2>Bước 20. Chép firmware đã giải mã về PC</h2>
+<p>🐧 <strong>Tiếp tục tại Cửa sổ 2 (Ubuntu WSL).</strong></p>
+<pre class="bash"><code>adb pull /data/ota_package/PS_Portal_remote_player_8.0.0.zip .</code></pre>
+<p>Kiểm tra:</p>
+<pre class="bash"><code>unzip -tq PS_Portal_remote_player_8.0.0.zip</code></pre>
+<p>Kết quả phải là:</p>
+<pre class="text"><code>No errors detected in compressed data</code></pre>
+<p>Sau khi xác nhận file đã chép thành công:</p>
+<pre class="bash"><code>adb shell rm -f /data/ota_package/PS_Portal_remote_player_8.0.0.zip</code></pre>
+<p><strong>Giữ lại một bản sao an toàn của file ZIP trên PC.</strong>
+Sau này cần dùng để cập nhật Q-HEN hoặc quay về giao diện Portal
+gốc.</p>
+<hr />
+</section>
+</section>
+<section id="phần-5--mở-khóa-bootloader" class="level1">
+<h1>PHẦN 5 — MỞ KHÓA BOOTLOADER</h1>
+<section id="bước-21-kiểm-tra-lần-cuối" class="level2">
+<h2>Bước 21. Kiểm tra lần cuối</h2>
+<p>🐧 <strong>Tiếp tục tại Cửa sổ 2 (Ubuntu WSL); kiểm tra sạc và pin
+trên Portal.</strong></p>
+<pre class="bash"><code>adb shell id
+adb shell cat /sys/class/power_supply/battery/capacity</code></pre>
+<p>Đảm bảo vẫn có quyền Root và pin đủ, đồng thời cả hai công cụ
+<code>build/android/qhen_unlock</code> và
+<code>build/host/qhen_ota_build</code> tồn tại như kiểm tra ở bước 9.
+Cắm sạc cho Portal. Nếu lệnh kiểm tra pin không hoạt động, kiểm tra mức
+pin trên thiết bị.</p>
+<p>Xác nhận đã sao lưu và chấp nhận xóa dữ liệu thiết bị trước khi tiếp
+tục.</p>
+</section>
+<section id="bước-22-mở-khóa-bootloader" class="level2">
+<h2>Bước 22. Mở khóa bootloader</h2>
+<p>🐧 <strong>Chạy tại Cửa sổ 2 (Ubuntu WSL). Giữ nguyên proxy Cửa sổ
+1.</strong></p>
+<p>Chỉ thực hiện sau khi đã xác nhận chấp nhận rủi ro, sao lưu và cắm
+sạc.</p>
+<p>Chép công cụ mới nhất vào Portal:</p>
+<pre class="bash"><code>adb push build/android/qhen_unlock /data/local/tmp/
+adb shell chmod 755 /data/local/tmp/qhen_unlock</code></pre>
+<section
+id="bước-22a-chạy-kiểm-tra-dry-run-bắt-buộc-trong-hướng-dẫn-này"
+class="level3">
+<h3>Bước 22A. Chạy kiểm tra dry-run (bắt buộc trong hướng dẫn này)</h3>
+<p>🐧 <strong>Cửa sổ 2 (Ubuntu WSL).</strong></p>
+<p>Q-HEN hiện tại có hỗ trợ <code>--install --dry-run</code>: thực hiện
+kiểm tra preflight chỉ đọc, không ghi các phân vùng đích và không chuyển
+slot. Đã đối chiếu <a
+href="https://github.com/TheOfficialFloW/Q-HEN/blob/b5a36d8e8941bcfb33e05e035aec5403c45c1712/android/qhen_unlock/src/cli.rs">mã
+nguồn CLI qhen_unlock</a>.</p>
+<pre class="bash"><code>adb shell /data/local/tmp/qhen_unlock --install --dry-run
+echo &quot;DRYRUN_RC=$?&quot;</code></pre>
+<p>Kết quả cần thấy:</p>
+<pre class="text"><code>[+] Preflight OK: ...
+[+] Dry run complete; no bytes were written to storage
+DRYRUN_RC=0</code></pre>
+<p>Tên slot và số liệu phân vùng có thể khác giữa các máy. <strong>Nếu
+dry-run báo lỗi, không hiện thông báo hoàn tất hoặc mã thoát khác 0,
+không chạy lệnh cài thật.</strong> Dry-run giúp phát hiện lỗi sớm nhưng
+không bảo đảm tuyệt đối quá trình cài thật sẽ thành công.</p>
+</section>
+<section id="bước-22b-mở-khóa-thật" class="level3">
+<h3>Bước 22B. Mở khóa thật</h3>
+<p>🐧 <strong>Cửa sổ 2 (Ubuntu WSL).</strong></p>
+<p>Chỉ khi bước 22A thành công, đã cắm sạc và chấp nhận xóa dữ liệu:</p>
+<pre class="bash"><code>adb shell /data/local/tmp/qhen_unlock --install</code></pre>
+<p>Portal sẽ tự khởi động lại 3 lần.</p>
+<p><strong>TUYỆT ĐỐI KHÔNG:</strong></p>
+<ul>
+<li>Tắt nguồn.</li>
+<li>Rút sạc.</li>
+<li>Chạy lại lệnh mở khóa.</li>
+<li>Ép khởi động lại.</li>
+<li>Tự chuyển phân vùng A/B.</li>
+</ul>
+<p>Thông báo sau khi khởi động là bình thường:</p>
+<pre class="text"><code>Your device has loaded a different operating system</code></pre>
+<p>Chỉ tiếp tục khi Portal đã hoàn thành các lần tự khởi động lại và màn
+hình ổn định. Nếu Portal quay về màn hình cập nhật ban đầu, không bấm
+tải firmware. Nếu báo lỗi hoặc khởi động lặp liên tục, không chạy lại
+lệnh mở khóa; dừng lại và hỏi nhóm hỗ trợ Q-HEN.</p>
+<hr />
+</section>
+</section>
+</section>
+<section id="phần-6--cài-android-15" class="level1">
+<h1>PHẦN 6 — CÀI ANDROID 15</h1>
+<section id="bước-23-build-android-15-gsi" class="level2">
+<h2>Bước 23. Build Android 15 GSI</h2>
+<p>🐧 <strong>Tiếp tục tại Cửa sổ 2 (Ubuntu WSL).</strong></p>
+<p>Trong Ubuntu:</p>
+<pre class="bash"><code>cd ~/Q-HEN
+./build/host/qhen_ota_build --gsi -i PS_Portal_remote_player_8.0.0.zip -o PS_Portal_remote_player_8.0.0_gsi.zip</code></pre>
+<p>Chờ đến khi xuất hiện:</p>
+<pre class="text"><code>Successfully wrote signed PlayStation Portal OTA</code></pre>
+<p>Kiểm tra file:</p>
+<pre class="bash"><code>unzip -tq PS_Portal_remote_player_8.0.0_gsi.zip</code></pre>
+<p>Phải không có lỗi. Không thêm <code>--no-wipe</code> khi chuyển từ
+firmware Portal gốc sang Android GSI lần đầu.</p>
+</section>
+<section id="bước-24-vào-android-recovery" class="level2">
+<h2>Bước 24. Vào Android Recovery</h2>
+<p>🎮 <strong>Thao tác trực tiếp trên PS Portal, chưa chạy lệnh
+PC.</strong></p>
+<ol type="1">
+<li>Rút cáp USB khỏi Portal.</li>
+<li>Tắt nguồn Portal.</li>
+<li>Giữ nút Volume +.</li>
+<li>Trong lúc giữ Volume +, bật nguồn.</li>
+<li>Chờ màn hình Android Recovery xuất hiện.</li>
+<li>Cắm cáp USB-C kết nối với PC.</li>
+<li>Dùng Volume +/− chọn <strong>Apply update from ADB</strong>.</li>
+<li>Bấm nút nguồn để xác nhận.</li>
+</ol>
+<p>Không chọn Wipe data hoặc mục flash phân vùng khác.</p>
+</section>
+<section id="bước-25-kết-nối-usb-với-wsl-phương-án-a" class="level2">
+<h2>Bước 25. Kết nối USB với WSL (phương án A)</h2>
+<p>🪟 <strong>Quay lại Cửa sổ P — Windows PowerShell Administrator để
+bind/attach USB, sau đó kiểm tra ở Cửa sổ 2.</strong></p>
+<p>Đây là phương án đã thực hiện thành công. Nếu muốn sử dụng ADB
+Windows trực tiếp thay cho USBIPD, xem phương án B ở bước 26 và bỏ qua
+phần bind/attach ở bước này.</p>
+<p>Quay lại Cửa sổ P. Nếu cửa sổ đã đóng, bấm Windows → tìm PowerShell →
+chuột phải → Run as administrator. <strong>Không nhập wsl</strong> ở cửa
+sổ này. Chạy:</p>
+<pre class="powershell"><code>usbipd list</code></pre>
+<p>Tìm thiết bị <code>Android Composite ADB Interface</code>.</p>
+<p>Ví dụ BUSID là <code>3-4</code>. Thay bằng BUSID thực tế trên
+máy:</p>
+<pre class="powershell"><code>usbipd bind --busid 3-4</code></pre>
+<pre class="powershell"><code>usbipd attach --wsl --busid 3-4</code></pre>
+<p>Sau khi bind/attach thành công, bấm vào <strong>Cửa sổ 2 (Ubuntu
+WSL)</strong> đang mở sẵn, rồi chạy:</p>
+<pre class="bash"><code>adb devices -l</code></pre>
+<p>Portal phải hiện trạng thái <code>sideload</code>. Nếu không, kiểm
+tra cáp truyền dữ liệu, trạng thái Recovery và BUSID rồi thử lại bước
+nối USB. Nếu có nhiều thiết bị ADB, ngắt các thiết bị không liên quan để
+bảo đảm chỉ thao tác đúng Portal. Giữ một cửa sổ Ubuntu đang mở trong
+suốt lúc attach USB.</p>
+<p>Xem <a
+href="https://learn.microsoft.com/en-us/windows/wsl/connect-usb">hướng
+dẫn kết nối USB với WSL của Microsoft</a>.</p>
+</section>
+<section id="bước-26-cài-android-15" class="level2">
+<h2>Bước 26. Cài Android 15</h2>
+<p>🐧 <strong>Phương án A: Cửa sổ 2 (Ubuntu WSL).</strong> 🪟
+<strong>Phương án B: Cửa sổ P hoặc PowerShell Windows mới (không vào
+Ubuntu).</strong></p>
+<p><strong>Chỉ chọn một trong hai phương án A hoặc B, không thực hiện cả
+hai.</strong></p>
+<section id="phương-án-a--sideload-từ-ubuntu-wsl-đã-thử-thành-công"
+class="level3">
+<h3>Phương án A — Sideload từ Ubuntu WSL (đã thử thành công)</h3>
+<pre class="bash"><code>adb sideload PS_Portal_remote_player_8.0.0_gsi.zip</code></pre>
+<p>Chờ quá trình cài đặt hoàn tất. Không rút cáp USB hoặc tắt máy trong
+lúc cài.</p>
+<p><strong>Kết quả thành công trên màn hình Portal:</strong></p>
+<pre class="text"><code>Install from ADB completed with status 0.</code></pre>
+<p>Terminal PC cũng sẽ kết thúc lệnh và có thể hiển thị:</p>
+<pre class="text"><code>Total xfer: 2.00x</code></pre>
+<p>Nếu Terminal bị đứng ở phần trăm nhưng Portal đã hoàn tất, thử nhấn
+Esc trên PC để thoát chế độ chọn văn bản và kiểm tra lại. Không chạy
+sideload lần thứ hai. Chỉ tiếp tục sau khi xác nhận Recovery báo thành
+công và lệnh trên PC đã kết thúc.</p>
+</section>
+<section
+id="phương-án-b--sideload-bằng-adb-windows-tham-khảo-từ-mbcrump"
+class="level3">
+<h3>Phương án B — Sideload bằng ADB Windows (tham khảo từ mbcrump)</h3>
+<p>Dùng nếu USBIPD không hoạt động hoặc nếu bạn muốn cài OTA trực tiếp
+từ Windows. Vẫn build GSI bằng WSL ở bước 23, vẫn phải kiểm tra ZIP
+trước khi cài. Không cần USBIPD nếu chọn phương án này. Phương án B đã
+được mbcrump kiểm thử trên CFI-Y1001; mình chưa trực tiếp thử trên máy
+thứ hai.</p>
+<ol type="1">
+<li>Tải <strong>SDK Platform-Tools for Windows</strong> từ <a
+href="https://developer.android.com/tools/releases/platform-tools">Google
+Android Developers</a> và giải nén thư mục <code>platform-tools</code>
+vào Downloads của Windows.</li>
+<li>Trong Ubuntu, mở thư mục Q-HEN bằng File Explorer:</li>
+</ol>
+<pre class="bash"><code>cd ~/Q-HEN
+sha256sum PS_Portal_remote_player_8.0.0_gsi.zip
+explorer.exe .</code></pre>
+<ol start="3" type="1">
+<li>Copy file <code>PS_Portal_remote_player_8.0.0_gsi.zip</code> sang
+thư mục Downloads của Windows. Không chỉnh sửa hoặc giải nén lại file
+ZIP.</li>
+<li>Nếu Portal đã được attach bằng USBIPD, detach đúng BUSID trước khi
+gửi cho Windows. <strong>Chỉ detach khi chưa chạy sideload</strong>,
+không detach trong lúc cài:</li>
+</ol>
+<pre class="powershell"><code>usbipd list</code></pre>
+<p>Ví dụ với BUSID 3-4 (thay bằng BUSID đúng):</p>
+<pre class="powershell"><code>usbipd detach --busid 3-4</code></pre>
+<ol start="5" type="1">
+<li>Portal phải ở Recovery → Apply update from ADB, kết nối USB-C với
+PC.</li>
+<li>Quay lại Cửa sổ P hoặc mở PowerShell Windows mới, không chạy lệnh
+wsl; kiểm tra đúng file và ADB Windows:</li>
+</ol>
+<pre class="powershell"><code>$Adb = Join-Path $env:USERPROFILE &quot;Downloads\platform-tools\adb.exe&quot;
+$Zip = Join-Path $env:USERPROFILE &quot;Downloads\PS_Portal_remote_player_8.0.0_gsi.zip&quot;
+Test-Path $Adb
+Test-Path $Zip
+Get-FileHash -Algorithm SHA256 -LiteralPath $Zip
+&amp; $Adb devices -l</code></pre>
+<p>Nếu hai lệnh Test-Path đều trả về True, mã SHA256 trùng với kết quả
+Ubuntu (không phân biệt chữ hoa/thường) và đúng Portal xuất hiện với
+trạng thái <code>sideload</code>, chạy:</p>
+<pre class="powershell"><code>&amp; $Adb sideload $Zip
+$LASTEXITCODE</code></pre>
+<p>Nếu đường dẫn khác, sửa biến Adb/Zip theo vị trí thật trước. Cần thấy
+mã thoát 0 và màn hình Portal báo
+<code>Install from ADB completed with status 0.</code> rồi mới tới bước
+27. Không chạy lệnh Ubuntu sideload nếu đã chọn cách Windows.</p>
+</section>
+</section>
+<section id="bước-27-khởi-động-android" class="level2">
+<h2>Bước 27. Khởi động Android</h2>
+<p>🎮 <strong>Thao tác trực tiếp trên PS Portal sau khi cả Recovery và
+lệnh sideload xác nhận hoàn tất.</strong></p>
+<p>Sau khi xác nhận cài thành công:</p>
+<ol type="1">
+<li>Rút cáp USB.</li>
+<li>Chọn <strong>Reboot system now</strong>.</li>
+<li>Chờ Android khởi động lần đầu.</li>
+<li>Hoàn tất thiết lập Android.</li>
+</ol>
+<p><strong>Hoàn tất Q-HEN!</strong></p>
+<p>Có thể cài APK, chơi game giả lập, sử dụng chức năng Remote Play và
+dịch game tích hợp trong Console Translator, kết nối Bluetooth và dùng
+tay cầm tích hợp.</p>
+<p>Chỉ sau khi Android đã khởi động thành công, có thể kết nối Wi-Fi
+bình thường, không dùng proxy Q-HEN nữa. Quay lại <strong>Cửa sổ
+1</strong>, nhấn Ctrl+C để dừng proxy; lúc này có thể đóng các cửa sổ
+Ubuntu nếu không dùng ADB nữa. Nếu trước đó đã tạo quy tắc firewall
+riêng ở bước 14, có thể gỡ nó trong PowerShell Administrator:</p>
+<pre class="powershell"><code>Remove-NetFirewallHyperVRule -Name &quot;QHEN-Proxy-8080&quot;
+Remove-NetFirewallRule -Name &quot;QHEN-Proxy-8080-Windows&quot;</code></pre>
+<hr />
+</section>
+</section>
+<section id="phần-7--xử-lý-các-lỗi-thường-gặp" class="level1">
+<h1>PHẦN 7 — XỬ LÝ CÁC LỖI THƯỜNG GẶP</h1>
+<table>
+<thead>
+<tr class="header">
+<th>Lỗi</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>uname: command not found</code></td>
+<td>Đang nhập lệnh Linux trong PowerShell. Mở Ubuntu trước.</td>
+</tr>
+<tr class="even">
+<td><code>^[[200~</code> xuất hiện khi dán lệnh</td>
+<td>Xóa lệnh bị lỗi và nhập lại bằng tay.</td>
+</tr>
+<tr class="odd">
+<td><code>Address already in use</code> (proxy)</td>
+<td>Kiểm tra tiến trình đang chiếm cổng 8080, chỉ tắt tiến trình cũ đã
+xác định.</td>
+</tr>
+<tr class="even">
+<td>ADB <code>start-server</code> treo trong WSL</td>
+<td>Nếu Windows ADB chiếm cổng 5037, chọn cổng ADB WSL 5038 theo bước
+11, trước khi bắt đầu.</td>
+</tr>
+<tr class="odd">
+<td>Không thấy ô Proxy trên Portal</td>
+<td>Cuộn cuối danh sách Wi-Fi, chọn + Set Up Manually, không bấm trực
+tiếp tên Wi-Fi.</td>
+</tr>
+<tr class="even">
+<td>Dry-run báo lỗi</td>
+<td>Dừng, không mở khóa thật. Kiểm tra log, model, firmware và phiên bản
+Q-HEN.</td>
+</tr>
+<tr class="odd">
+<td>Jailbreaking mãi không xong</td>
+<td>Kiểm tra mã nguồn mới nhất, tạo lại bộ web theo hướng dẫn chính thức
+và khởi động lại Portal nếu thất bại.</td>
+</tr>
+<tr class="even">
+<td>Có <code>SHELL_OK</code> nhưng chưa Root</td>
+<td>Kiểm tra bằng <code>adb shell id</code>. Chưa có uid=0 thì không
+tiếp tục.</td>
+</tr>
+<tr class="odd">
+<td><code>usbipd</code> không tồn tại</td>
+<td>Cài USBIPD trên Windows.</td>
+</tr>
+<tr class="even">
+<td>WSL không nhận USB</td>
+<td>Kiểm tra BUSID, bind và attach lại đúng thiết bị.</td>
+</tr>
+<tr class="odd">
+<td>Portal không tải được trang Q-HEN</td>
+<td>Kiểm tra IP proxy, cổng 8080, mạng LAN và log Terminal 1.</td>
+</tr>
+<tr class="even">
+<td>Lỗi giải mã firmware 8.0.0</td>
+<td>Kiểm tra dung lượng, file PUP, cổng 8000 và kết nối adb reverse theo
+README. Không cập nhật trực tiếp Portal lên 8.0.0.</td>
+</tr>
+<tr class="odd">
+<td>File ZIP báo lỗi</td>
+<td>Không tiếp tục mở khóa hoặc sideload; kiểm tra lại file theo bước
+tương ứng.</td>
+</tr>
+<tr class="even">
+<td>Sideload đứng phần trăm</td>
+<td>Kiểm tra màn hình Recovery và trạng thái Terminal, không vội cài
+lại.</td>
+</tr>
+<tr class="odd">
+<td>Không mở được ảnh</td>
+<td>Cài Google Photos hoặc ứng dụng thư viện ảnh, kiểm tra ảnh đúng định
+dạng.</td>
+</tr>
+<tr class="even">
+<td>CH Play báo chưa được chứng nhận</td>
+<td>Đăng ký GSF ID theo mục <a
+href="https://github.com/TheOfficialFloW/Q-HEN#play-protect-certification-gms">Play
+Protect Certification</a> trong tài liệu Q-HEN.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="phần-8--lưu-ý-sau-khi-cài" class="level1">
+<h1>PHẦN 8 — LƯU Ý SAU KHI CÀI</h1>
+<ul>
+<li>Có thể quay về hệ điều hành Portal gốc bằng chế độ
+<code>--stock</code> của Q-HEN, nhưng không phải dual boot. Xem <a
+href="https://github.com/TheOfficialFloW/Q-HEN#returning-to-stock-firmware">Returning
+to Stock Firmware</a> nếu cần.</li>
+<li>Không sử dụng tùy chọn <code>--unpatched</code> nếu muốn giữ Q-HEN.
+Theo tác giả, cài OTA stock không vá sẽ loại bỏ vĩnh viễn unlock và
+Q-HEN recovery.</li>
+<li>Không tự khóa lại bootloader.</li>
+<li>Không tự flash hoặc xóa phân vùng bootloader, recovery, vendor,
+vbmeta hoặc super.</li>
+<li>Không tự chuyển phân vùng A/B.</li>
+<li>Giữ bản sao firmware ZIP đã giải mã để sử dụng về sau.</li>
+<li>Android GSI mặc định có GMS nhưng không được OEM chứng nhận. Nếu CH
+Play gặp lỗi xác thực, thực hiện đăng ký thiết bị theo mục bên
+dưới.</li>
+<li>Bản cài mặc định lược bớt một số ứng dụng như Google Photos để tiết
+kiệm dung lượng. Có thể cài lại từ CH Play nếu cần.</li>
+<li>Hình nền phù hợp với PS Portal: ảnh ngang 1920 × 1080 (16:9).</li>
+</ul>
+<section id="kết-nối-adb-qua-usb-sau-khi-android-đã-cài-xong"
+class="level2">
+<h2>Kết nối ADB qua USB sau khi Android đã cài xong</h2>
+<p>Nếu Android đã chạy bình thường nhưng PC không thấy ADB qua USB, tham
+khảo cách xử lý được mbcrump ghi nhận:</p>
+<ol type="1">
+<li>Trên Portal vào Settings → About phone/About device, nhấn Build
+number 7 lần để bật Developer options.</li>
+<li>Vào Settings → System → Developer options, bật USB debugging.</li>
+<li>Kéo Quick Settings xuống, tìm ô <strong>USB Hub</strong>, chuyển
+sang <strong>USB-C</strong> trước khi kết nối cáp với PC.</li>
+<li>Khi Portal hiện yêu cầu cho phép gỡ lỗi USB, chỉ chấp nhận PC đáng
+tin cậy của mình. Kiểm tra <code>adb devices -l</code> bằng ADB Windows
+hoặc WSL đã được attach USB đúng cách.</li>
+<li>Khi không cần ADB USB nữa, chuyển ô USB Hub về
+<strong>DualSense</strong> để tay cầm tích hợp hoạt động. USB ADB sẽ
+ngắt khi chuyển chế độ.</li>
+</ol>
+<p>Nếu sao chép các file lớn qua ADB USB, repo mbcrump từng ghi nhận
+file có thể bị thiếu dữ liệu dù báo push thành công. Nên so sánh dung
+lượng và mã kiểm tra file ở cả hai đầu; không chỉ dựa vào thông báo
+push. Cách chia file lớn thành từng phần có trong repo tham khảo; không
+cần cho quy trình cài Q-HEN bên trên.</p>
+</section>
+<section id="đăng-ký-play-protect-để-sử-dụng-ch-play" class="level2">
+<h2>Đăng ký Play Protect để sử dụng CH Play</h2>
+<p>Theo <a
+href="https://github.com/TheOfficialFloW/Q-HEN#play-protect-certification-gms">README
+Q-HEN</a>, bản GSI cần đăng ký GSF Android ID riêng của từng máy với
+Google.</p>
+<ol type="1">
+<li>Sau khi Android khởi động thành công, kết nối Wi-Fi và bật ADB theo
+hướng dẫn Q-HEN. Trong Ubuntu, thay IP mẫu bằng địa chỉ IP <strong>hiện
+tại</strong> của Portal (IP có thể đổi sau khi reset):</li>
+</ol>
+<pre class="bash"><code>adb connect 192.168.x.x:5555
+adb devices -l</code></pre>
+<ol start="2" type="1">
+<li>Khi đã kết nối đúng Portal, đọc GSF ID:</li>
+</ol>
+<pre class="bash"><code>adb root
+adb shell &#39;grep &quot;name=\&quot;android_id\&quot;&quot; /data/user/0/com.google.android.gms/shared_prefs/Checkin.xml&#39;</code></pre>
+<p>Nếu <code>adb root</code> làm rớt kết nối, chạy lại lệnh
+<code>adb connect</code> ở trên rồi chạy lại riêng lệnh đọc ID. Nếu file
+chưa có hoặc chưa có ID, dừng lại để kiểm tra theo README.</p>
+<ol start="3" type="1">
+<li>Truy cập <a href="https://www.google.com/android/uncertified/">trang
+đăng ký thiết bị chưa chứng nhận của Google</a> bằng tài khoản của mình
+và nhập giá trị số thập phân lấy ở bước 2 (không đăng ký ID của người
+khác).</li>
+<li>Thoát root ADB sau khi đọc xong:</li>
+</ol>
+<pre class="bash"><code>adb unroot</code></pre>
+<ol start="5" type="1">
+<li>Chờ Google cập nhật trạng thái đăng ký, có thể mất tới khoảng 24 giờ
+theo Q-HEN. Mở lại CH Play. Nếu cần làm mới ngay lập tức, tham khảo các
+lệnh làm mới trạng thái trong README chính thức thay vì tùy tiện xóa dữ
+liệu Google Play.</li>
+</ol>
+<p>Sau khi factory reset, ID có thể thay đổi và cần đăng ký lại. Việc
+đăng ký không biến thiết bị thành máy được OEM chứng nhận và không bảo
+đảm tất cả ứng dụng đều tương thích.</p>
+<hr />
+</section>
+</section>
+<section id="phần-9--cài-console-translator-để-dịch-game"
+class="level1">
+<h1>PHẦN 9 — CÀI CONSOLE TRANSLATOR ĐỂ DỊCH GAME</h1>
+<p>Sau khi cài Android thành công, các bạn có thể cài <strong>Console
+Translator: Dịch game</strong>, ứng dụng do mình phát triển, để dịch phụ
+đề, hội thoại và menu game sang tiếng Việt trực tiếp trên PS Portal.</p>
+<p><strong>Link tải bản chính thức trên Google Play:</strong></p>
+<p><a
+href="https://play.google.com/store/apps/details?id=com.kyozx.consoletranslator">Console
+Translator: Dịch game — Google Play</a></p>
+<section id="cách-sử-dụng" class="level3">
+<h3>Cách sử dụng</h3>
+<ol type="1">
+<li>Mở CH Play trên PS Portal và tải <strong>Console Translator: Dịch
+game</strong> của Kyozx. Dùng bản Android trên Google Play, không phải
+bản Console Translator TV.</li>
+<li>Mở Console Translator, chọn chức năng Remote Play tích hợp trong ứng
+dụng và kết nối với PS5 hoặc PS4 theo hướng dẫn trên màn hình. Đảm bảo
+Portal và máy chơi game cùng mạng khi thiết lập kết nối nội bộ.</li>
+<li>Chơi game trực tiếp trong Console Translator và bật chế độ dịch game
+phù hợp. Có thể chọn vùng phụ đề, dịch menu hoặc sử dụng bản Việt hóa
+của game nếu có.</li>
+<li>Cấp các quyền cần thiết nếu ứng dụng yêu cầu và đọc bản dịch tiếng
+Việt ngay trên màn hình Portal.</li>
+</ol>
+<p><strong>Không cần cài thêm ứng dụng Remote Play bên thứ ba.</strong>
+Console Translator đã tích hợp chức năng Remote Play và dịch game trong
+cùng một ứng dụng đối với PS5/PS4.</p>
+<p>Ứng dụng hỗ trợ dịch phụ đề theo thời gian thực, chọn vùng dịch, dịch
+menu và hiển thị bản dịch đè lên chữ gốc. Một số tính năng hoặc bản Việt
+hóa có thể yêu cầu gói Premium.</p>
+<p>Nếu CH Play báo thiết bị chưa được chứng nhận, xem mục Đăng ký Play
+Protect ở phần 8 trước khi cài app.</p>
+</section>
+<section id="nguồn-chính-thức" class="level2">
+<h2>Nguồn chính thức</h2>
+<ul>
+<li><a href="https://github.com/TheOfficialFloW/Q-HEN">Q-HEN –
+TheOfficialFloW</a></li>
+<li><a href="https://github.com/milh0usec/psportal-6.0.0-root">PS Portal
+Root – milh0usec</a></li>
+<li><a
+href="https://github.com/mbcrump/psportal-qhen-windows">mbcrump/psportal-qhen-windows
+– kinh nghiệm và hướng dẫn cho Windows/WSL2</a></li>
+<li><a
+href="https://developer.android.com/tools/releases/platform-tools">Google
+– Android SDK Platform-Tools</a></li>
+<li><a
+href="https://learn.microsoft.com/en-us/windows/wsl/networking">Microsoft
+– Mạng WSL</a></li>
+<li><a
+href="https://learn.microsoft.com/en-us/windows/wsl/connect-usb">Microsoft
+– Kết nối USB với WSL</a></li>
+<li><a href="https://discord.gg/QpqUGymtwa">Discord hỗ trợ
+Q-HEN</a></li>
+</ul>
+<hr />
+<p><strong>Ghi chú về phiên bản:</strong> Máy được cài đặt thành công
+trong lần thử thực tế sử dụng mã Q-HEN trước đó (<code>2c1609e</code>)
+và repo root có bản sửa lỗi (<code>5ca6107</code>). Hướng dẫn này đã đối
+chiếu cấu trúc thư mục và phương pháp giải mã theo README và mã nguồn
+Q-HEN ngày 31/12/2026 (<code>b5a36d8</code>), nhưng chưa trực tiếp kiểm
+thử lại toàn bộ quy trình với phiên bản này trên một Portal thứ hai.
+Phần dry-run, cổng ADB 5038, firewall LAN, USB Hub và phương án ADB
+Windows được tham khảo từ mbcrump; câu lệnh dry-run và các đường dẫn
+công cụ đã được đối chiếu với mã Q-HEN hiện tại. Các bổ sung này chưa
+được mình trực tiếp thử lại trên một Portal khác. Nếu dự án tiếp tục cập
+nhật, ưu tiên tài liệu tương ứng với phiên bản đang sử dụng.</p>
+</section>
+</section>
+    </article>
+    <footer class="footer"><span>Biên soạn tiếng Việt từ Q-HEN và kinh nghiệm thực tế.</span><a href="#top">Về đầu trang</a></footer>
+  </main>
+</div>
+<dialog id="searchDialog">
+  <div class="search-head"><span class="search-icon"></span><input id="searchInput" type="search" placeholder="Tìm bước, lỗi, lệnh..." aria-label="Tìm trong hướng dẫn"><button id="closeSearch" aria-label="Đóng tìm kiếm">×</button></div>
+  <div id="searchResults" class="search-results"></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<footer style="text-align:center;padding:2rem 1rem;opacity:.6;font-size:.85rem"><a href="../index.html" style="color:inherit">‹ Console Translator: Dịch game · Trang chủ</a></footer>
+</body>
+</html>
