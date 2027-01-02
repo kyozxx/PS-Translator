@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chơi PS5 từ xa bằng 4G: mở cổng và tên miền, làm một lần</title>
+<meta name="description" content="Cách chơi PS5 từ xa khi ra khỏi nhà bằng Console Translator: đăng nhập PSN trên iPhone, hoặc mở cổng modem và dùng tên miền No-IP. Có hình từng bước và cách sửa khi đang dùng được tự nhiên hỏng.">
+<link rel="canonical" href="https://ps5tiengviet.com/blog/choi-tu-xa/">
+<meta name="theme-color" content="#fafafa"><link rel="icon" href="../../assets/favicon-32.png"><link rel="stylesheet" href="../blog.css">
+<meta property="og:type" content="article"><meta property="og:locale" content="vi_VN"><meta property="og:url" content="https://ps5tiengviet.com/blog/choi-tu-xa/"><meta property="og:title" content="Chơi PS5 từ xa bằng 4G: mở cổng và tên miền, làm một lần"><meta property="og:description" content="Cách chơi PS5 từ xa khi ra khỏi nhà bằng Console Translator: đăng nhập PSN trên iPhone, hoặc mở cổng modem và dùng tên miền No-IP. Có hình từng bước và cách sửa khi đang dùng được tự nhiên hỏng."><meta property="og:image" content="https://ps5tiengviet.com/media/share-safe-v9.png">
+<style>
+.so{position:relative;display:block}.so b{position:absolute;transform:translate(-50%,-50%);width:clamp(20px,4.4vw,30px);height:clamp(20px,4.4vw,30px);border-radius:50%;background:#d93025;color:#fff;font-size:clamp(12px,2.6vw,16px);line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff}
+.cuon{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:14px 0;background:#fff;border:1px solid #dedfe4;font-size:16px}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid #dedfe4;color:#3c4043}th{color:#202124;border-top:0}
+.loi dt{font-weight:600;color:#202124;margin-top:22px}.loi dd{margin:2px 0 0;color:#3c4043}
+</style>
+</head>
+<body>
+<main>
+<a class="home" href="../">‹ Tất cả bài viết</a>
+<article>
+<h1>Chơi PS5 từ xa khi ra khỏi nhà</h1>
+<p class="date">Cập nhật ngày 2/1/2027</p>
+<div class="answer"><p><strong>Dùng iPhone, iPad:</strong> chọn Ở xa, tự động, đăng nhập PSN là chơi. Không phải đụng tới modem.<br><strong>Dùng Android, hoặc muốn nối thẳng về nhà:</strong> làm 5 bước ở dưới, khoảng 15 phút, chỉ làm một lần.</p></div>
+
+<h2>Cách nhanh trên iPhone, iPad</h2>
+<ol><li>Mở trang Chơi trên điện thoại.</li><li>Ở mục nơi chơi, chọn <strong>Ở xa, tự động</strong>.</li><li>Đăng nhập tài khoản PSN rồi bấm <strong>Chơi</strong>.</li></ol>
+<p>PS5 phải đang bật hoặc ở chế độ nghỉ, và đã bật Chơi từ xa cho đúng tài khoản đó.</p>
+
+<h2>Cách mở cổng: làm khi đang ở nhà</h2>
+<p>Điện thoại dùng Wi-Fi nhà, và đã <a href="../ket-noi-app-voi-ps5/">ghép nối app với PS5</a>.</p>
+
+<h2>Bước 1: Bật ba mục trên PS5</h2>
+<ul><li><strong>Cài đặt, Hệ thống, Chơi từ xa:</strong> bật Chơi từ xa.</li><li><strong>Cài đặt, Hệ thống, Tiết kiệm điện, Tính năng khi nghỉ:</strong> bật giữ kết nối Internet, và bật cho phép mở PS5 qua mạng.</li></ul>
+<p>Rồi vào <strong>Cài đặt, Mạng, Trạng thái kết nối, Xem trạng thái kết nối</strong>. Ghi lại hai dòng:</p>
+<ul><li><strong>Địa chỉ IPv4</strong>, ví dụ 192.168.1.50</li><li><strong>Địa chỉ MAC</strong>, ví dụ a1:b2:c3:d4:e5:f6. PS5 có MAC riêng cho dây mạng và cho Wi-Fi, lấy đúng loại bạn đang dùng.</li></ul>
+
+<h2>Bước 2: Giữ cố định địa chỉ cho PS5</h2>
+<p>Bỏ bước này thì hôm nay chơi được, vài hôm sau lại hỏng, vì PS5 đổi địa chỉ mà modem vẫn chuyển về chỗ cũ.</p>
+<p>Mở trình duyệt, vào trang modem. Địa chỉ trang và mật khẩu in trên tem dưới đáy modem, thường là 192.168.1.1. Tìm mục tên <strong>Reserved IP</strong>, <strong>Address Reservation</strong>, <strong>DHCP Static</strong> hoặc <strong>Gán IP tĩnh</strong>.</p>
+<figure class="wide"><a class="so" href="giu-ip-ps5.jpg"><img src="giu-ip-ps5.jpg" alt="Modem FPT: Network, LAN, Reserved IP. Số trong hình là ví dụ." width="800" height="215"><b style="left:10.8%;top:56.7%">2</b><b style="left:41.2%;top:35.3%">3</b><b style="left:90.6%;top:35.3%">4</b><b style="left:73.5%;top:82.8%">5</b></a><figcaption>Modem FPT: Network, LAN, Reserved IP. Số trong hình là ví dụ. Bấm vào hình để phóng to.</figcaption></figure>
+<ol><li>Mở mục Reserved IP. Modem FPT: bấm Network, LAN, Reserved IP.</li><li>Bấm <strong>Add</strong>.</li><li>Chọn hoặc gõ địa chỉ MAC của PS5.</li><li>Chọn địa chỉ IPv4 của PS5.</li><li>Bấm <strong>Apply</strong> để lưu.</li></ol>
+
+<h2>Bước 3: Mở cổng</h2>
+<h3>Thử cách tự động trước</h3>
+<p>Trong app: trang Chơi, <strong>Nơi chơi</strong>, <strong>Ở xa</strong>, <strong>Hướng dẫn mở cổng router</strong>, rồi bấm <strong>Tự mở cổng</strong>.</p>
+<ul><li>App báo <strong>đã mở đủ cổng</strong>: sang bước 4.</li><li>App báo <strong>từ chối</strong>, <strong>718</strong>, hoặc <strong>router không trả lời</strong>: mở bằng tay như dưới đây.</li></ul>
+<h3>Mở bằng tay</h3>
+<p>Trong trang modem, tìm mục <strong>Port Forwarding</strong>, <strong>NAT</strong>, <strong>Virtual Server</strong> hoặc <strong>Chuyển tiếp cổng</strong>.</p>
+<figure class="wide"><a class="so" href="mo-cong.jpg"><img src="mo-cong.jpg" alt="Modem FPT: Network, Access, Port Forwarding. Số trong hình là ví dụ." width="790" height="405"><b style="left:10.6%;top:78.3%">2</b><b style="left:10.4%;top:19.0%">3</b><b style="left:72.8%;top:4.9%">4</b><b style="left:73.5%;top:90.9%">5</b></a><figcaption>Modem FPT: Network, Access, Port Forwarding. Số trong hình là ví dụ. Bấm vào hình để phóng to.</figcaption></figure>
+<ol><li>Mở mục Port Forwarding. Modem FPT: bấm Network, Access, Port Forwarding.</li><li>Bấm <strong>Add</strong> cho mỗi dòng trong bảng dưới. Dòng nào đã có sẵn thì sửa, đừng thêm trùng.</li><li>Gạt công tắc Enable sang bật. Dòng mới thêm thường đang tắt.</li><li>Cột địa chỉ máy: chọn địa chỉ IPv4 của PS5.</li><li>Bấm <strong>Apply</strong> để lưu.</li></ol>
+<div class="cuon"><table><tr><th>Loại</th><th>Cổng ngoài</th><th>Cổng trong</th></tr><tr><td>TCP và UDP</td><td>9295</td><td>9295</td></tr><tr><td>UDP</td><td>9296</td><td>9296</td></tr><tr><td>UDP</td><td>9297</td><td>9297</td></tr><tr><td>UDP</td><td>9302 (PS4: 987)</td><td>9302 (PS4: 987)</td></tr></table></div>
+
+<h2>Bước 4: Lấy địa chỉ nhà</h2>
+<p>Vào <a href="https://www.canyouseeme.org/" rel="noopener">canyouseeme.org</a> bằng Wi-Fi nhà. Số ở ô Your IP là địa chỉ nhà bạn trên Internet. Gõ 9295 vào ô cổng rồi bấm <strong>Check Port</strong>, lúc PS5 đang bật. Báo <strong>Success</strong> là cổng đã mở đúng.</p>
+<h3>Nên dùng tên miền thay cho dãy số</h3>
+<p>Nhà mạng hay đổi dãy số đó. Tên miền tự trỏ theo, nên bạn chỉ phải nhập một lần.</p>
+<ol><li>Đăng ký ở <a href="https://www.noip.com/" rel="noopener">noip.com</a>. Gói không trả phí có một tên miền.</li><li>Vào <strong>DDNS &amp; Remote Access, DNS Records</strong>, bấm <strong>Create Hostname</strong>, đặt tên, ví dụ nhatoi.ddns.net.</li><li>Trong trang modem, tìm mục <strong>Dynamic DNS</strong> hoặc <strong>DDNS</strong>, chọn NoIP, nhập tài khoản, mật khẩu và tên miền vừa tạo. Nhờ vậy địa chỉ tự cập nhật.</li></ol>
+<p>No-IP gửi email xác nhận khoảng mỗi 30 ngày. Nhớ bấm xác nhận, không thì tên miền ngừng chạy.</p>
+
+<h2>Bước 5: Thử bằng 4G</h2>
+<ol><li><strong>Tắt Wi-Fi</strong> trên điện thoại. Nhiều modem không cho nối vòng từ trong nhà, nên thử bằng Wi-Fi nhà có thể báo lỗi dù bạn làm đúng.</li><li>Trong app: trang Chơi, <strong>Nơi chơi</strong>, <strong>Ở xa</strong>, gõ tên miền hoặc dãy số ở bước 4.</li><li>Bấm <strong>Chơi</strong>.</li></ol>
+
+<h2>Trước vào được, giờ không vào được</h2>
+<p>Xem lần lượt từ trên xuống:</p>
+<dl class="loi">
+<dt>1. PS5 đổi địa chỉ trong nhà</dt><dd>Xem lại địa chỉ IPv4 trên PS5, so với cột địa chỉ máy ở mục Port Forwarding. Khác nhau thì sửa cho khớp, rồi làm lại bước 2. Hay gặp nhất khi bạn đổi PS5 từ dây mạng sang Wi-Fi, hoặc thay máy.</dd>
+<dt>2. Địa chỉ nhà đã đổi</dt><dd>So số ở canyouseeme.org với số trong No-IP, cột Content. Khác nhau thì sửa lại trong No-IP, và kiểm tra mục Dynamic DNS trong modem.</dd>
+<dt>3. Tên miền hết hạn</dt><dd>Tìm email xác nhận của No-IP và bấm xác nhận.</dd>
+<dt>4. Đang bật VPN</dt><dd>Tắt VPN và app chặn quảng cáo trên điện thoại rồi thử lại.</dd>
+</dl>
+
+<h2>Làm đúng hết mà vẫn không được</h2>
+<dl class="loi">
+<dt>App báo 718 khi bấm Tự mở cổng</dt><dd>Modem còn luật cũ chiếm cổng đó. Vào Port Forwarding, xóa hoặc sửa các dòng 9295, 9296, 9297, 9302 cho trỏ về PS5.</dd>
+<dt>Nhà mạng dùng chung địa chỉ</dt><dd>Mở trang modem, xem địa chỉ WAN. Nếu khác số ở canyouseeme.org, hoặc bắt đầu bằng 10. hay từ 100.64 đến 100.127, thì mở cổng không có tác dụng. Gọi tổng đài nhà mạng xin <strong>IP public</strong>.</dd>
+<dt>Nhà có hai thiết bị mạng</dt><dd>Có modem nhà mạng và thêm router riêng thì phải mở cổng trên cả hai, hoặc nhờ nhà mạng chuyển modem sang chế độ Bridge.</dd>
+</dl>
+<p>Vẫn kẹt thì trong app bấm <strong>Báo lỗi</strong>, gửi nhật ký kèm ảnh mục Port Forwarding. Nhớ che mật khẩu.</p>
+
+<h2>Xem thêm</h2>
+<ul class="related"><li><a href="../ket-noi-app-voi-ps5/">Hướng dẫn kết nối app với PS5 từng bước</a></li><li><a href="../dich-game-ps5-tren-dien-thoai/">Dịch game PS5 sang tiếng Việt trên iPhone và điện thoại Android</a></li></ul>
+<p class="note">Console Translator là dự án độc lập, không liên kết với Sony hay nhà mạng nào. Tên gọi và nhãn hiệu thuộc về chủ sở hữu tương ứng.</p>
+</article>
+</main>
+</body>
+</html>
